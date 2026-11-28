@@ -389,20 +389,32 @@ fn peace_settlement_with_cession_lifecycle() {
         .expect("propose gate access");
     assert!(matches!(outcome, DealOutcome::Signed), "{outcome:?}");
     let surveyor = ship_of(&sim, PLAYER_CIV, ShipKind::Surveyor);
+    // Since the 1.0-blockers pass the AI colonizes its claims
+    // promptly (colony ships reposition toward them), so an
+    // uncolonized claim within reach is a passing moment, not a
+    // fixture: poll for one as the merchant's expansion lays new
+    // claims down.
+    let mut target = None;
+    for _ in 0..60 {
+        target = sim
+            .systems()
+            .iter()
+            .filter(|(_, s)| s.claimed_by == Some(merchant) && s.colony.is_none())
+            .map(|(id, _)| *id)
+            .filter(|id| {
+                galaxy
+                    .distance_ly(home, *id)
+                    .map(|d| d <= 70.0)
+                    .unwrap_or(false)
+            })
+            .min();
+        if target.is_some() {
+            break;
+        }
+        sim.advance(&galaxy, 30);
+    }
+    let target = target.expect("a merchant claim within surveyor reach of its home");
     sim.refuel_ship(surveyor).expect("refuel at the merchant home");
-    let target = sim
-        .systems()
-        .iter()
-        .filter(|(_, s)| s.claimed_by == Some(merchant) && s.colony.is_none())
-        .map(|(id, _)| *id)
-        .filter(|id| {
-            galaxy
-                .distance_ly(home, *id)
-                .map(|d| d <= 70.0)
-                .unwrap_or(false)
-        })
-        .min()
-        .expect("a merchant claim within surveyor reach of its home");
     sim.dispatch_ship(&galaxy, surveyor, target, Purpose::Survey)
         .expect("survey the contested claim");
     for _ in 0..40 {

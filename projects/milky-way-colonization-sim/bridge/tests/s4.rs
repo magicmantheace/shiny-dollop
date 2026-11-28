@@ -496,20 +496,31 @@ fn peace_command_with_cession_moves_the_claim() {
                 == Some(ShipKind::Surveyor)
         })
         .expect("player surveyor");
+    // Since the 1.0-blockers pass the AI colonizes its claims
+    // promptly, so an uncolonized claim in reach is a passing
+    // moment: poll for one as the merchant's expansion lays new
+    // claims down (the sim suite's s4 test polls the same way).
+    let mut target = None;
+    for _ in 0..60 {
+        target = campaign
+            .systems()
+            .iter()
+            .filter(|(_, s)| s.claimed_by == Some(merchant) && s.colony.is_none())
+            .map(|(id, _)| *id)
+            .filter(|id| {
+                galaxy
+                    .distance_ly(home, *id)
+                    .map(|d| d <= 70.0)
+                    .unwrap_or(false)
+            })
+            .min();
+        if target.is_some() {
+            break;
+        }
+        campaign.advance(&galaxy, 30);
+    }
+    let target = target.expect("a merchant claim in reach");
     campaign.refuel_ship(surveyor).expect("refuel");
-    let target = campaign
-        .systems()
-        .iter()
-        .filter(|(_, s)| s.claimed_by == Some(merchant) && s.colony.is_none())
-        .map(|(id, _)| *id)
-        .filter(|id| {
-            galaxy
-                .distance_ly(home, *id)
-                .map(|d| d <= 70.0)
-                .unwrap_or(false)
-        })
-        .min()
-        .expect("a merchant claim in reach");
     campaign
         .dispatch_ship(&galaxy, surveyor, target, Purpose::Survey)
         .expect("survey the claim");

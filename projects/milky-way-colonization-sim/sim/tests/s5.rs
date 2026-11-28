@@ -850,7 +850,12 @@ fn ai_war_declares_and_concludes_in_peace() {
         sim.advance(&galaxy, 365);
         declared = count_events(&sim, EventKind::WarDeclared);
         settled = count_events(&sim, EventKind::PeaceSettled);
-        if declared >= 1 && settled >= 1 {
+        // PeaceSettled is also the dispute-settlement event, and
+        // since the 1.0-blockers pass a dispute can settle while
+        // every declared war is still live — so the loop's exit
+        // asks for the assertion's own terms: a war declared, a
+        // peace settled, and at least one war actually over.
+        if declared >= 1 && settled >= 1 && sim.wars().len() < declared {
             break;
         }
     }
@@ -1016,7 +1021,17 @@ fn gate_network_trade_terraform_and_destruction_long_game() {
     sim.pair_gates(home_gate, frontier_gate).expect("pair gates");
     assert_eq!(sim.gate(home_gate).unwrap().partner, Some(frontier_gate));
     assert_eq!(sim.gate(frontier_gate).unwrap().partner, Some(home_gate));
-    assert_eq!(count_events(&sim, EventKind::GatePaired), 1);
+    // Exactly one pairing is the player's. (Since the 1.0-blockers
+    // pass the merchant AI builds and pairs its own Keystone pair
+    // over this half-millennium game, so the global GatePaired
+    // count is no longer the player's alone.)
+    assert_eq!(
+        sim.events()
+            .iter()
+            .filter(|e| e.kind == EventKind::GatePaired && e.civ == Some(PLAYER_CIV))
+            .count(),
+        1
+    );
 
     // Trade through the web: at least one merchant colony's
     // route must now hop the gate (the frontier–Sol hop costs
