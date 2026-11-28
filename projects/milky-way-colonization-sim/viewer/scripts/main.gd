@@ -1800,7 +1800,11 @@ func _render_system_panel() -> void:
 		lines.append("Population: %.2f M · Development: %d" % [
 			float(colony.get("population_millions", 0.0)), int(colony.get("development", 0))])
 		var spec_value = colony.get("specialization", null)
-		lines.append("Specialization: %s" % (str(spec_value) if spec_value != null else "none"))
+		var second_spec_value = colony.get("second_specialization", null)
+		if second_spec_value != null:
+			lines.append("Specialization: %s / %s" % [str(spec_value) if spec_value != null else "none", str(second_spec_value)])
+		else:
+			lines.append("Specialization: %s" % (str(spec_value) if spec_value != null else "none"))
 		if bool(colony.get("supplied", false)):
 			lines.append("Supplied: yes")
 		else:
@@ -1900,6 +1904,8 @@ func _refresh_system_buttons() -> void:
 				_fmt_thousands(float(cd.get("credits_cost", 0.0)), 0), _fmt_thousands(float(cd.get("alloys_cost", 0.0)), 0)]
 			build_colony_button.visible = true
 		if int(colony.get("development", 0)) >= 3 and colony.get("specialization", null) == null:
+			spec_row.visible = true
+		elif int(colony.get("development", 0)) >= 7 and colony.get("specialization", null) != null and colony.get("second_specialization", null) == null:
 			spec_row.visible = true
 		# S5 orders at an established colony: raise a gate (§5.3,
 		# needs development 6 and a Gate Builder in orbit — the

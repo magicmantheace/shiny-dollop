@@ -134,6 +134,13 @@ pub fn colony_json(colony: &Colony) -> Value {
                 None => Value::Null,
             },
         ),
+        (
+            "second_specialization",
+            match colony.second_specialization {
+                Some(spec) => Value::from(spec_str(spec)),
+                None => Value::Null,
+            },
+        ),
         ("fuel_stock", num(colony.fuel_stock)),
         ("supplies_stock", num(colony.supplies_stock)),
         ("alloys_stock", num(colony.alloys_stock)),
