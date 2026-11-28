@@ -8,6 +8,224 @@ complete: the project stands at **version 0.9, code-complete**.
 What remains for 1.0 is the owner-PC play session (open since
 S2) and Adam's landing call on this branch (never auto-merge).
 
+## The 1.0 blockers pass (2026-11-28)
+
+Adam ruled on 2026-11-28 that the follow-ups recorded in the S5
+handoff are **1.0 blockers**, not optional extras. This pass
+clears them on the same branch (still parked; never merged,
+no PR). **This is not a 1.0 claim**: the owner-PC play session
+and Adam's landing call still gate 1.0, exactly as before.
+Save format is now **v5** (v4 saves are rejected explicitly —
+see blocker 7). Design interpretations made where DESIGN is
+silent are marked **[veto-able]**; Adam can strike any of them
+and the code will follow.
+
+**Blocker 1 — AI gate construction: DONE.** The AI planner
+gained a gate step (§5.3): pursue one connected Keystone pair
+per civilization — pair two finished unpaired own gates first
+(farthest pair first; a paired gate stays paired), otherwise
+build sequentially, first gate at the most developed colony,
+second at the farthest development-≥6 colony from the first;
+a Gate Builder is built at the site when none exists and an
+existing builder repositions depot by depot to the site.
+**[veto-able]** AI gate ambition is capped at one pair
+(`AI_GATE_TARGET = 2`); grander webs are the player's project.
+Seed-42 evidence: 8 AI civilizations complete a gate
+organically (first: civ 5, year 13; civs 1, 2, 3, 4, 6, 10, 11
+follow). Pairing does **not** occur on seed 42 within 300
+years — only homeworlds reach development ≥6 in the window
+(frontier colonies take ~500 years to mature), so no civ has
+a second gate site; organic AI pairing is proven end-to-end
+in the cluster-galaxy test `ai_civilization_builds_and_pairs_its_own_gates`
+(`sim/tests/blockers.rs`), where a Merchant AI builds and
+pairs its own pair.
+
+**Blocker 2 — AI terraforming: DONE.** The planner gained a
+terraform step (§3): one project at a time, treasury ≥ price
++ 2,000 reserve, empire exotics ≥ 15; candidates are
+development-≥7 colonies with habitability headroom
+**[veto-able]** (a world already at 100 is skipped — the
+first draft re-terraformed maxed homeworlds every 30 years);
+prefers the lowest-habitability candidate ≤ 85, else polishes
+the most developed (the homeworld case). Seed-42 evidence:
+3 AI terraforming completions (first: civ 11, year 110).
+
+**Blocker 3 — organic war at galactic scale: DONE.** Five
+measured defects, five fixes. (a) *Declarations never fired*:
+the zero-visible-fleet rule demanded aggression ≥ 0.75
+against an unarmed neighbour; civ 9 (Warriors, aggression
+0.70, honour 1.00) met every other gate for 300 years. The
+extra rule is deleted — declaration stands on the stated
+§6.4 gates (aggression, opinion, grievance, own warship in
+being, fog-honest strength). (b) *Disputes never aged*: a
+pair at the war threshold signed its grievance away monthly
+(1,149 contests / 226 settlements in the baseline log), so
+the opinion age term never accrued; dispute settlement now
+requires both directions' opinion > −20. (c) *Claims stopped
+generating grievances* once colony ships learned to reach
+claims promptly: the core's `contest_claim_for` never
+required an uncolonized system (§6.3 disputes are over the
+claim; the peace machinery cedes colonies as readily as bare
+claims), so the AI now contests colonized claims too.
+(d) *Contact itself was fragile*: survey targeting is now
+two-tier — systems within a 15 ly local band are filled
+nearest-first, deeper frontier hops beyond it — after pure
+deepest-first targeting proved to starve the contact surface
+in dense regions (it failed the S4/S5 Godot verifies' tight
+setups: no first contact in 60 years; with the band, contact
+in year 6) while pure nearest-first had left the seed-42
+bubbles short of each other. (e) *Fleets never met*: warships
+were bound to surveyed targets and single direct dispatches.
+They now stage depot by depot (§5.2), hold a garrison at the
+own colony nearest the enemy, and — when they have surveyed
+no enemy colony — fly reconnaissance in force: unsurveyed
+stars in a 100 ly war zone around the enemy claims they have
+surveyed and the dispute systems of record, under bingo-fuel
+discipline (every hop preserves the hop-path home, priced on
+the surveyors' return-cost field), with the fleet's memory
+taken from its own arrival and battle reports in the event
+log. Depot choice in `relocate_toward` is fuel-aware (a depot
+that cannot refill the ship is a trap, not a depot). The S5
+war-exhaustion duration term (0.25/month) is **untouched**.
+Seed-42 evidence, all organic: first contact year 170
+(civ 9 ↔ civ 10 at system 37865), a second contact year 267
+(civ 10 ↔ civ 11); **16 wars declared** (first year 170),
+15 concluded at the peace table; **25 `ShipDestroyed`
+events** — fleets meet and kill each other on the real star
+table; civ 10 ends the run fielding cruisers. Two honest
+notes: no `OccupationStarted` occurs in this run (the wars
+were fleet actions; invasions still need a cleared system
+and troops over garrison), and the road here was long
+precisely because the pair's nearest colonies sit 40.7 ly
+apart across a claim DMZ — beyond the 37.5 ly prudent survey
+hop — and the attacker's forward colonies run dry under the
+§4.3 fuel distribution (stocks 0–87 against an empire total
+of 272,091); earlier builds of this pass declared and
+settled wars for decades without a shot before the dispatch
+and targeting fixes converged. The cluster galaxy shows the
+same AI at higher intensity (57 ships destroyed and
+occupations started in a 30-year diagnostic), and
+`ai_war_declares_and_concludes_in_peace` asserts the
+declare-and-conclude arc in the suite.
+
+**Blocker 4 — terraforming frontier-only: DONE.** Two-part
+fix. (a) The 15-exotic price is now checked and paid from an
+**empire-wide pool** (`Campaign::exotics_stock_for`; richest
+stock first, ties by ascending system id; per-system storage
+unchanged). **[veto-able]** justification: §4.3's internal
+supply routes already move resources surplus → deficit
+automatically; the pool is that principle applied to the
+megaproject price (tankers implied, as elsewhere). (b) The
+development-≥4 gate on exotics *production* is removed:
+§4.2 ties exotics to "rare planet traits only" with no
+development qualifier (electronics' dev-≥5 gate, which the
+design does state, is untouched), so exotics colonies now
+produce from founding. A homeworld (exotics trait 0.0) can
+now terraform on empire income — proven in
+`terraform_draws_exotics_from_the_empire_pool`, where the
+homeworld's own stock is 0 throughout.
+
+**Blocker 5 — seed-42 stalled civs: DONE.** Diagnosis from
+the sim, three compounding causes: survey reach is ~37.5 ly
+of path distance from a colony (the prudence rule prices
+outbound + cheapest hop-path return against the tank), and
+civ 5's home has 4 stars inside that reach, 1 habitable, in a
+pocket that chains nowhere (27 habitable stars sit in the
+37.5–75 ly shell); its surveyors stopped forever at 5
+surveyed systems with 1.1M credits idle. Civs 2 and 11
+half-stalled behind burst-built idle colony ships (queued
+construction was invisible to the fleet counts) that never
+repositioned toward unreachable claims. Fixes, all planner
+doctrine: queued construction counts toward fleet targets;
+colony ships are built only against real expansion demand
+and reposition depot by depot toward unreachable claims;
+surveyors station at colonies offering prudent hops, priced
+on fuel actually obtainable there, with refuel migration
+toward stocked colonies; when the prudent frontier is
+exhausted everywhere, a surveyor flies §5.2's deliberate
+one-way leapfrog probe (it may maroon — recorded cost; if
+the system proves habitable the probe refuels at the colony
+it opened); survey targeting is two-tier (a 15 ly local band
+filled nearest-first, deepest prudent hop beyond it — see
+blocker 3d). Before/after, seed 42, year 300
+colonies per civ (civ 0 is the scripted player):
+
+| civ | before | after | | civ | before | after |
+|----:|-------:|------:|-|----:|-------:|------:|
+| 0 | 133 | 133 | | 7 | 75 | 137 |
+| 1 | 65 | 138 | | 8 | 137 | 138 |
+| 2 | 17 | 107 | | 9 | 137 | 130 |
+| 3 | 23 | 137 | | 10 | 137 | 137 |
+| 4 | 28 | 136 | | 11 | 18 | 164 |
+| 5 | **2** | **23** | | 12 | 138 | 137 |
+| 6 | 62 | 140 | | total | 972 | 1,657 |
+
+Every AI civilization now holds ≥ 23 colonies (worst before:
+2). Civ 5 remains the smallest — its pocket is genuinely
+star-poor — but it expands, builds a gate (year 13, the
+galaxy's first), and holds 23 colonies at year 300.
+
+**Blocker 6 — Gate Web victory hold test: DONE.**
+`gate_web_victory_reached_and_held_end_to_end`
+(`sim/tests/blockers.rs`): on a 10-homeworld ring galaxy one
+gate at Sol connects ≥ 60% of colonized systems; the test
+asserts **no** winner through completion + 3,600 days, then
+the player as winner inside the 3,650-day hold window, with
+exactly one `VictoryAchieved` event — the reach-and-HOLD
+arc end to end.
+
+**Blocker 7 — §3 second specialization at development 7:
+DONE; save format v5.** `Colony.second_specialization`
+joins the primary slot; `has_specialization` (either slot)
+drives every settlement multiplier and research accrual, so
+both slots apply simultaneously. Assignment rules:
+primary at development ≥ 3 as before; second at development
+≥ 7; **[veto-able]** the second must differ from the primary
+(new `SimError::SpecializationDuplicate`); both slots full
+reuses `SpecializationAlreadySet`. The AI assigns a second
+specialization at dev ≥ 7 from its strongest remaining trait
+line. The bridge colony view emits `second_specialization`
+beside `specialization`, and the viewer panel shows
+"Specialization: X / Y" and offers the assignment row for
+the second slot at dev ≥ 7. **Save v5**: the colony record
+writes the second slot after the primary; **v4 saves are
+rejected explicitly** (unit test
+`v4_saves_are_rejected_explicitly`) — inventing second-slot
+state for a v4 file would falsify the record, per the v4
+precedent.
+
+**Test state after the pass (all run on this VM, 2026-11-28):**
+pipeline 22/22, sim 63/63 (was 56: +6 blockers tests, +1 unit
+test), bridge 33/33 (was 32: +1 blockers test). Two
+pre-existing tests were adjusted for intended new behavior,
+both by polling for a passing moment instead of assuming a
+fixture: `sim/tests/s4.rs`
+`peace_settlement_with_cession_lifecycle` and its bridge
+twin now poll for an uncolonized merchant claim (the AI
+colonizes its claims promptly now), and
+`sim/tests/s5.rs`'s long-game test counts only player-civ
+`GatePaired` events (the merchant AI pairs its own pair over
+that test's ~510 years), and its war test's loop exit asks
+for a war actually over (`PeaceSettled` is also the dispute
+event, and a dispute can now settle while every war is live).
+Godot verifies `--verify` … `--verify-s5`: see TEST_PLAN.
+
+**Determinism:** the 300-year seed-42 campaign was run twice
+on the final code; both runs end at final hash
+`89114981444433c1da85a4d9b885bde52f4b1ca9b54e99c8584509ebf42e2218`
+(1,657 colonized / 4,828 claimed). Baseline for comparison:
+`aa28c299a103d8bfb80010b66725164e40b5029782d7e279d2ba86e1ff40081e`,
+972 colonized.
+
+**Observed, not fixed (recorded for Adam):** a fast-expanding
+civ's treasury can dip negative (after-pass runs show civ 4
+at −2,117 credits at one checkpoint): colony income − upkeep
+is applied with no floor at zero — pre-existing core
+settlement economics, and every AI spending command checks
+balances, so a negative treasury just pauses spending until
+income recovers. Changing the floor is a balance decision,
+not a blocker fix.
+
 ## What S5 delivered
 
 **Authorization.** Adam directed S5 on 2026-11-28 — "get it to a

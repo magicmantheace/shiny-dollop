@@ -1,8 +1,91 @@
 # TEST_PLAN — Milky Way Colonization Simulator
 
-What was actually run, with results. Last updated 2026-11-28 (S5).
+What was actually run, with results. Last updated 2026-11-28 (S5,
+then the 1.0 blockers pass the same day).
 Nothing in this file is aspirational: every claim below was executed
-on this VM during the S0/S1/S2/S3/S4/S5 builds.
+on this VM during the S0/S1/S2/S3/S4/S5 builds and the blockers pass.
+
+## 1.0 blockers pass (2026-11-28)
+
+All runs below were executed on this VM on 2026-11-28 against the
+final blockers-pass code (same branch,
+`milky-way-colonization-sim/s5-war-victory`). Per-blocker detail
+and design interpretations are in `docs/MUSE_HANDOFF.md`
+("The 1.0 blockers pass").
+
+### Suites
+
+- `pipeline`: `cargo test` **22/22** (unchanged by the pass).
+- `sim`: `cargo test` **63/63** — 11 unit (incl. the new
+  `v4_saves_are_rejected_explicitly`), 6 blockers (new file
+  `sim/tests/blockers.rs`), 13 s1, 7 s3, 13 s4, 13 s5.
+  The blockers file carries: second-specialization gating,
+  duplicate rejection, and v5 round-trip;
+  second-specialization settlement effects (Fortress second
+  slot adds exactly +10 defence across a settlement);
+  terraforming paid from the empire exotics pool with the
+  homeworld's own stock at 0; the Gate Web victory
+  reach-and-HOLD end-to-end test (blocker 6); an AI
+  civilization building and pairing its own gates on a
+  cluster galaxy (blocker 1); an AI civilization terraforming
+  organically (blocker 2).
+- `bridge`: `cargo test` **33/33** — the S5-era 32 plus
+  `bridge/tests/blockers.rs` (1 test): a game started through
+  the real bridge binary shows `"second_specialization": null`
+  on the homeworld colony view.
+- Adjusted pre-existing tests (intended behavior changes, see
+  the handoff): `sim/tests/s4.rs` and `bridge/tests/s4.rs`
+  peace-cession tests poll for an uncolonized merchant claim;
+  `sim/tests/s5.rs` long-game test counts player-civ
+  `GatePaired` events only; the s5 war test's loop exit
+  requires a war actually over, not just any `PeaceSettled`.
+
+### Godot headless verifies (viewer, Godot 4.7.2, real table)
+
+Run against the release bridge binary built from the final
+code (invocation: `godot --headless --path viewer -- <mode>
+--bridge=<path>` — the `--` separator is required): all five
+**pass** — `--verify` (5 VERIFY_PASS lines), `--verify-s2`
+(13), `--verify-s3` (11), `--verify-s4` (12, exit 0),
+`--verify-s5` (12, exit 0). The s4/s5 verifies earned their
+keep in this pass: both failed at "no contact after 60
+years" against an intermediate build whose pure
+deepest-first survey targeting starved the contact surface
+in tight setups; the two-tier targeting fix (15 ly local
+band) restored them (contact in year 6 in the replicated
+setup) and improved the seed-42 contact year from 214 to
+170.
+
+### Headless long-run campaign (release diagnose build, real table)
+
+Seed 42, 12 AI civs, 300 years, run **twice** on the final
+code: identical final hash both times,
+`89114981444433c1da85a4d9b885bde52f4b1ca9b54e99c8584509ebf42e2218`.
+Galaxy at year 300: 1,657 colonized / 4,828 claimed
+(baseline S5: 972 / 2,655, hash
+`aa28c299a103d8bfb80010b66725164e40b5029782d7e279d2ba86e1ff40081e`).
+Organic evidence in the run: 8 AI gate completions across 8
+civs (first year 13); 3 AI terraforming completions (first
+year 110); two first contacts (years 170 and 267); **16 wars
+declared (first year 170), 15 concluded in peace, and 25
+`ShipDestroyed` events — organic fleet combat on the real
+star table**. No `OccupationStarted` occurs in this run
+(the wars were fleet actions). The cluster-galaxy
+diagnostic (same AI, seed 42, 30 years) shows the higher
+intensity end: 57 ships destroyed and occupations started.
+Per-civ before/after colony counts are in the handoff's
+blocker 5 table.
+
+### Not run / unverified for the blockers pass
+
+- Owner-PC play session (open since S2) — still the 1.0 gate
+  alongside Adam's landing call; nothing in this pass changes
+  that.
+- AI gate *pairing* on the real star table within 300 years:
+  structurally impossible in-window (one development-≥6 site
+  per civ); pairing is covered organically on the cluster
+  galaxy in `sim/tests/blockers.rs` and for the player in the
+  s5 long-game test.
 
 ## S5 — War & victory
 
