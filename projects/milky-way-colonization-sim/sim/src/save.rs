@@ -40,6 +40,13 @@
 //! with the same explicit error: an S4 campaign has no wars, no
 //! gates, and no victory rule, and inventing them would falsify
 //! the war record the same way.
+//!
+//! v5 adds the colony's second specialization (§3's
+//! development-7 pick), stored immediately after the primary
+//! specialization in the colony record with the same tag scheme.
+//! v4 saves are rejected with the same explicit error: an S5-era
+//! save has no second-specialization state, and inventing it
+//! would falsify the colony record.
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -57,7 +64,7 @@ use crate::state::{
 };
 
 const SAVE_MAGIC: &[u8; 4] = b"MWSS";
-const SAVE_VERSION: u32 = 4;
+const SAVE_VERSION: u32 = 5;
 
 impl Campaign {
     pub fn canonical_bytes(&self) -> Vec<u8> {
@@ -725,6 +732,14 @@ fn write_colony(w: &mut Writer, colony: &Colony) {
             w.u8(specialization_code(spec));
         }
     }
+    // Format v5: the second specialization (§3 development-7 pick).
+    match colony.second_specialization {
+        None => w.u8(0),
+        Some(spec) => {
+            w.u8(1);
+            w.u8(specialization_code(spec));
+        }
+    }
     w.f64(colony.fuel_stock);
     w.f64(colony.supplies_stock);
     w.f64(colony.alloys_stock);
@@ -1167,6 +1182,15 @@ fn read_colony(r: &mut Reader<'_>) -> SimResult<Colony> {
             )))
         }
     };
+    let second_specialization = match r.u8()? {
+        0 => None,
+        1 => Some(specialization_from(r.u8()?)?),
+        other => {
+            return Err(SimError::InvalidSave(format!(
+                "bad specialization tag {other}"
+            )))
+        }
+    };
     let fuel_stock = r.f64()?;
     let supplies_stock = r.f64()?;
     let alloys_stock = r.f64()?;
@@ -1194,6 +1218,7 @@ fn read_colony(r: &mut Reader<'_>) -> SimResult<Colony> {
         population_millions,
         development,
         specialization,
+        second_specialization,
         fuel_stock,
         supplies_stock,
         alloys_stock,
@@ -1303,6 +1328,22 @@ mod tests {
         let err = Campaign::load_bytes(&galaxy, &bytes).unwrap_err();
         assert!(
             err.to_string().contains("unsupported save version 2"),
+            "unexpected error: {err}"
+        );
+    }
+
+    #[test]
+    fn v4_saves_are_rejected_explicitly() {
+        // The v4 precedent, one generation on: an S5-era save has
+        // no second-specialization state, and the current format
+        // refuses to invent it.
+        let galaxy = galaxy();
+        let campaign = Campaign::new_default(&galaxy, 123).unwrap();
+        let mut bytes = campaign.save_bytes();
+        bytes[4..8].copy_from_slice(&4u32.to_le_bytes());
+        let err = Campaign::load_bytes(&galaxy, &bytes).unwrap_err();
+        assert!(
+            err.to_string().contains("unsupported save version 4"),
             "unexpected error: {err}"
         );
     }

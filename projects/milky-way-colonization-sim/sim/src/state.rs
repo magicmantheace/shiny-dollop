@@ -161,6 +161,7 @@ pub enum SimError {
         actual: u8,
     },
     SpecializationAlreadySet(StarId),
+    SpecializationDuplicate(StarId),
     ShipNotOwned(ShipId),
     NotYourColony(StarId),
     NoForeignClaim(StarId),
@@ -251,6 +252,9 @@ impl fmt::Display for SimError {
             ),
             Self::SpecializationAlreadySet(id) => {
                 write!(f, "system {id} already has a specialization")
+            }
+            Self::SpecializationDuplicate(id) => {
+                write!(f, "system {id} already has that specialization")
             }
             Self::ShipNotOwned(id) => {
                 write!(f, "ship {id} is not owned by the acting civilization")
@@ -531,6 +535,10 @@ pub struct Colony {
     pub population_millions: f64,
     pub development: u8,
     pub specialization: Option<Specialization>,
+    /// DESIGN §3: a colony picks one primary specialization at
+    /// development 3 and a second at development 7. This is the
+    /// development-7 pick; both slots' effects apply simultaneously.
+    pub second_specialization: Option<Specialization>,
     pub fuel_stock: f64,
     pub supplies_stock: f64,
     pub alloys_stock: f64,
@@ -564,6 +572,14 @@ pub struct Colony {
     pub terraform_planet: Option<u32>,
     /// S5: days left on the running terraform project (0 = none).
     pub terraform_days_remaining: u32,
+}
+
+impl Colony {
+    /// Whether either specialization slot (primary or the
+    /// development-7 second pick, DESIGN §3) holds `spec`.
+    pub fn has_specialization(&self, spec: Specialization) -> bool {
+        self.specialization == Some(spec) || self.second_specialization == Some(spec)
+    }
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -1400,6 +1416,7 @@ impl Campaign {
                 population_millions: 1_200.0,
                 development: 3,
                 specialization: None,
+                second_specialization: None,
                 fuel_stock: 800.0,
                 supplies_stock: 120.0,
                 alloys_stock: 200.0,
@@ -1447,6 +1464,17 @@ impl Campaign {
 
     pub fn credits_for(&self, civ_id: u32) -> f64 {
         self.civ(civ_id).map(|c| c.credits).unwrap_or(0.0)
+    }
+
+    /// Total exotics stocked across all of a civilization's
+    /// colonies (empire-wide pool for megaproject draws; storage
+    /// itself stays per-system).
+    pub fn exotics_stock_for(&self, civ_id: u32) -> f64 {
+        self.colonies_of(civ_id)
+            .into_iter()
+            .filter_map(|id| self.systems.get(&id).and_then(|s| s.colony.as_ref()))
+            .map(|c| c.exotics_stock)
+            .sum()
     }
 
     /// The player's home system (S1 accessor; see `civ`).
@@ -1652,7 +1680,7 @@ impl Campaign {
         self.colonies_of(civ_id)
             .into_iter()
             .filter_map(|id| self.systems.get(&id).and_then(|s| s.colony.as_ref()))
-            .filter(|c| c.specialization == Some(Specialization::Research))
+            .filter(|c| c.has_specialization(Specialization::Research))
             .map(|c| {
                 (c.development as f64 * 1.5 + c.population_millions * 0.004)
                     * c.energy_efficiency
@@ -2196,6 +2224,7 @@ impl Campaign {
             population_millions: 0.25,
             development: 1,
             specialization: None,
+            second_specialization: None,
             fuel_stock: 30.0 + remaining_ship_fuel * 0.25,
             supplies_stock: 18.0,
             alloys_stock: 30.0,
@@ -2426,16 +2455,29 @@ impl Campaign {
             .get_mut(&system)
             .ok_or(SimError::NoColony(system))?;
         let colony = state.colony.as_mut().ok_or(SimError::NoColony(system))?;
-        if colony.development < 3 {
-            return Err(SimError::DevelopmentTooLow {
-                needed: 3,
-                actual: colony.development,
-            });
-        }
-        if colony.specialization.is_some() {
+        // DESIGN §3: primary at development 3, a second at 7.
+        if colony.specialization.is_none() {
+            if colony.development < 3 {
+                return Err(SimError::DevelopmentTooLow {
+                    needed: 3,
+                    actual: colony.development,
+                });
+            }
+            colony.specialization = Some(specialization);
+        } else if colony.second_specialization.is_none() {
+            if colony.development < 7 {
+                return Err(SimError::DevelopmentTooLow {
+                    needed: 7,
+                    actual: colony.development,
+                });
+            }
+            if colony.specialization == Some(specialization) {
+                return Err(SimError::SpecializationDuplicate(system));
+            }
+            colony.second_specialization = Some(specialization);
+        } else {
             return Err(SimError::SpecializationAlreadySet(system));
         }
-        colony.specialization = Some(specialization);
         self.push_event(
             EventKind::SpecializationSet,
             Some(system),
@@ -2829,23 +2871,23 @@ impl Campaign {
             };
             let efficiency = colony.energy_efficiency;
 
-            let spec = colony.specialization;
-            let fuel_mult = if spec == Some(Specialization::Refinery) {
+            // Both specialization slots apply simultaneously (§3).
+            let fuel_mult = if colony.has_specialization(Specialization::Refinery) {
                 3.0
             } else {
                 1.0
             };
-            let alloys_mult = if spec == Some(Specialization::Industrial) {
+            let alloys_mult = if colony.has_specialization(Specialization::Industrial) {
                 2.5
             } else {
                 1.0
             };
-            let supplies_mult = if spec == Some(Specialization::Agricultural) {
+            let supplies_mult = if colony.has_specialization(Specialization::Agricultural) {
                 2.2
             } else {
                 1.0
             };
-            let trade_mult = if spec == Some(Specialization::TradeHub) {
+            let trade_mult = if colony.has_specialization(Specialization::TradeHub) {
                 1.4
             } else {
                 1.0
@@ -2864,12 +2906,14 @@ impl Campaign {
                 colony.electronics_stock +=
                     (colony.development as f64 - 4.0) * 0.2 * alloys_mult * efficiency * occ_mult;
             }
-            if colony.development >= 4 {
-                colony.exotics_stock += exotics_trait * efficiency * occ_mult;
-            }
+            // DESIGN §4.2: exotics come from rare planet traits
+            // only, with no development qualifier (unlike
+            // electronics above), so a colony on an exotics-trait
+            // system produces from founding.
+            colony.exotics_stock += exotics_trait * efficiency * occ_mult;
             colony.defence_strength = 1.0
                 + dev * 2.0
-                + if spec == Some(Specialization::Fortress) {
+                + if colony.has_specialization(Specialization::Fortress) {
                     10.0
                 } else {
                     0.0
@@ -2904,7 +2948,7 @@ impl Campaign {
             // Research (S4): Research-specialized colonies produce
             // research points. The formula is the one
             // `research_output_for` quotes between settlements.
-            if spec == Some(Specialization::Research) {
+            if colony.has_specialization(Specialization::Research) {
                 *research_delta.entry(controller).or_insert(0.0) +=
                     (dev * 1.5 + colony.population_millions * 0.004) * efficiency * occ_mult;
             }
@@ -4476,9 +4520,16 @@ impl Campaign {
     /// planet stands `TERRAFORM_HABITABILITY_GAIN` points above
     /// its natural baseline — the baseline itself never moves,
     /// which is the data model §3 asked for.
+    ///
+    /// The exotics price is drawn empire-wide, not from the host
+    /// colony alone: the megaproject draws exotics through the
+    /// §4.3 internal supply-route layer (routes move resources
+    /// from surplus to deficit systems automatically; tankers are
+    /// implied, not micro-managed) — per-system storage is
+    /// unchanged, only the draw is empire-wide.
     pub fn start_terraform_for(&mut self, civ_id: u32, system: StarId) -> SimResult<()> {
         self.require_civ(civ_id)?;
-        let (development, exotics, planet_idx) = match self.systems.get(&system) {
+        let (development, planet_idx) = match self.systems.get(&system) {
             Some(state) => match &state.colony {
                 Some(colony) if state.claimed_by == Some(civ_id) => {
                     if let Some(occupier) = colony.occupied_by {
@@ -4499,7 +4550,7 @@ impl Campaign {
                             })
                             .map(|(i, _)| i as u32)
                     });
-                    (colony.development, colony.exotics_stock, idx)
+                    (colony.development, idx)
                 }
                 Some(_) => return Err(SimError::NotYourColony(system)),
                 None => return Err(SimError::NoColony(system)),
@@ -4522,18 +4573,44 @@ impl Campaign {
                 available: credits,
             });
         }
-        if exotics + 1e-9 < TERRAFORM_EXOTICS {
+        let exotics_total = self.exotics_stock_for(civ_id);
+        if exotics_total + 1e-9 < TERRAFORM_EXOTICS {
             return Err(SimError::InsufficientStock {
                 resource: "exotics",
                 needed: TERRAFORM_EXOTICS,
-                available: exotics,
+                available: exotics_total,
             });
         }
         if let Some(civ) = self.civs.get_mut(civ_id as usize) {
             civ.credits -= TERRAFORM_CREDITS;
         }
+        // Deduct empire-wide, richest stock first, ties broken by
+        // ascending system id (deterministic).
+        let mut draw_order: Vec<StarId> = self.colonies_of(civ_id);
+        draw_order.sort_by(|a, b| {
+            let stock = |id: &StarId| {
+                self.systems
+                    .get(id)
+                    .and_then(|s| s.colony.as_ref())
+                    .map(|c| c.exotics_stock)
+                    .unwrap_or(0.0)
+            };
+            stock(b)
+                .total_cmp(&stock(a))
+                .then_with(|| a.cmp(b))
+        });
+        let mut remaining = TERRAFORM_EXOTICS;
+        for id in draw_order {
+            if remaining <= 0.0 {
+                break;
+            }
+            if let Some(colony) = self.systems.get_mut(&id).and_then(|s| s.colony.as_mut()) {
+                let take = colony.exotics_stock.min(remaining);
+                colony.exotics_stock -= take;
+                remaining -= take;
+            }
+        }
         if let Some(colony) = self.systems.get_mut(&system).and_then(|s| s.colony.as_mut()) {
-            colony.exotics_stock -= TERRAFORM_EXOTICS;
             colony.terraform_planet = Some(planet_idx);
             colony.terraform_days_remaining = TERRAFORM_DAYS;
         }
