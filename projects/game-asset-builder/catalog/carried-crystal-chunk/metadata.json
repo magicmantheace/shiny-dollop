@@ -1,0 +1,57 @@
+{
+ "entry_version": 1,
+ "name": "Carried Crystal Chunk",
+ "slug": "carried-crystal-chunk",
+ "source_concept": "media-generation-media-generation-underreach-ca-0-b1b80232-936f-4f5d-9466-d1207a00140d.webp",
+ "asset_file": "carried-crystal-chunk.glb",
+ "asset_location": "outputs/<slug>/ (local; not in git)",
+ "sha256": "b4b2fcd6bfa4ad998429aba8479ec3116f64f34a9e74b667ec452ee1ba485e1c",
+ "bytes": 11156876,
+ "counts": {
+  "verts": 27156,
+  "faces": 51184,
+  "raw_mesh_verts": 877633,
+  "raw_mesh_faces": 1119816
+ },
+ "bones": [],
+ "actions": [],
+ "provenance": {
+  "mesh_model": "tencent/Hunyuan3D-2 hunyuan3d-dit-v2-0",
+  "texture_model": "tencent/Hunyuan3D-2 hunyuan3d-paint-v2-0",
+  "rigged": false,
+  "rig_template": null,
+  "weight_method": null,
+  "gpu_host": {
+   "hostname": "AthenZ971",
+   "agent": "1.4.0"
+  },
+  "mesh_stage": {
+   "resumed": true
+  },
+  "texture_stage": {
+   "runner": {
+    "name": "carried-crystal-chunk_texture",
+    "exit_code": 0,
+    "seconds": 968.63,
+    "baseline_vram_mib": 1631,
+    "peak_vram_mib": 11393,
+    "peak_delta_mib": 9762,
+    "vram_after_exit_mib": 1637,
+    "n_samples": 2088,
+    "job_state": "detached-adopted",
+    "adoption_note": "in-job attempt cancelled at paint load per the established pattern; relaunched detached 2026-12-04 (stage_runner PID 25108); adopted from the lab hash-verified (textured.glb sha256 c55e34947410fbdd1387d2188ea0e6bd587e2c38dcf7bf4b940ce78e09f65406, 36,620,164 bytes)"
+   },
+   "stats": {
+    "stage": "texture",
+    "model": "tencent/Hunyuan3D-2 hunyuan3d-paint-v2-0",
+    "verts": 877633,
+    "faces": 1119820,
+    "load_s": 95.28,
+    "texture_s": 861.46,
+    "total_s": 957.67,
+    "torch_peak_mib": 9906.5,
+    "output": "D:\\asset-forge-lab\\out\\gab\\carried-crystal-chunk\\textured.glb"
+   }
+  }
+ }
+}
