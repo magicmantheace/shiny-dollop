@@ -1,0 +1,61 @@
+{
+ "entry_version": 1,
+ "name": "Crystal Cluster Dec",
+ "slug": "crystal-cluster-dec",
+ "source_concept": "media-generation-underreach-crystal-cluster-con-0-e6ab59d7-d908-4a6d-aed4-cc158d0059cc.webp",
+ "asset_file": "crystal-cluster-dec.glb",
+ "asset_location": "outputs/<slug>/ (local; not in git)",
+ "sha256": "82c7da77aa689c32fa4a3bc9ee6b9411f2bfa6f2a4f2ff5352fc75885921b739",
+ "bytes": 8995184,
+ "counts": {
+  "verts": 27140,
+  "faces": 49874,
+  "raw_mesh_verts": 1333330,
+  "raw_mesh_faces": 444756
+ },
+ "bones": [],
+ "actions": [],
+ "provenance": {
+  "mesh_model": "tencent/Hunyuan3D-2 hunyuan3d-dit-v2-0",
+  "texture_model": "tencent/Hunyuan3D-2 hunyuan3d-paint-v2-0",
+  "rigged": false,
+  "rig_template": null,
+  "weight_method": null,
+  "gpu_host": {
+   "hostname": "AthenZ971",
+   "agent": "1.4.0"
+  },
+  "mesh_stage": {
+   "derivation": "decimated copy of the crystal-cluster master (Adam's ruling 2026-11-16): Blender decimate ratio 0.33, master 1,347,756 faces -> 444,756 faces; master preserved untouched (lab out\\gab\\crystal-cluster\\shape.glb + VM outputs, sha256 34c2ecfe486f2cfa5e884829f2528371614f057ee049fb87c911330e5149ce9d)",
+   "decimated_shape_sha256": "9fe0f90694ebdcaa1d5cbaf380bd7898f42e0124ee5166ec61f0756ec4ae69c9",
+   "decimated_shape_bytes": 37337756,
+   "prepared": "2026-11-17 VM-side; uploaded to lab out\\gab\\crystal-cluster-dec\\shape.glb and hash-verified 2026-12-04"
+  },
+  "texture_stage": {
+   "runner": {
+    "name": "crystal-cluster-dec_texture",
+    "exit_code": 0,
+    "seconds": 440.45,
+    "baseline_vram_mib": 7418,
+    "peak_vram_mib": 11143,
+    "peak_delta_mib": 3725,
+    "vram_after_exit_mib": 1585,
+    "n_samples": 948,
+    "job_state": "detached-adopted",
+    "adoption_note": "stage ran detached (Start-Process against the client-written lab spec) after the in-job client died on the result-fetch race; result + textured.glb adopted from the lab hash-verified 2026-12-04 (textured.glb sha256 c11ccd6e0f694c36789da1dd0231aa745e162c39831cfcdf94eba6162d6b15cd, 35,612,852 bytes)"
+   },
+   "stats": {
+    "stage": "texture",
+    "model": "tencent/Hunyuan3D-2 hunyuan3d-paint-v2-0",
+    "verts": 1333330,
+    "faces": 444756,
+    "load_s": 120.05,
+    "texture_s": 302.7,
+    "total_s": 423.81,
+    "torch_peak_mib": 9899.7,
+    "output": "D:\\asset-forge-lab\\out\\gab\\crystal-cluster-dec\\textured.glb"
+   }
+  },
+  "derivation_note": "Catalogued from the decimated copy per Adam's 2026-11-16 ruling; the full-res crystal-cluster master mesh is preserved untextured in the lab + VM outputs."
+ }
+}
