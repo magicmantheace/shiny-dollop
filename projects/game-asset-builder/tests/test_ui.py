@@ -138,7 +138,8 @@ class CatalogDataTests(unittest.TestCase):
                                           "fungal-node",
                                           "ore-face-rock-v2",
                                           "crystal-cluster-dec",
-                                          "carried-rock-chunk"})
+                                          "carried-rock-chunk",
+                                          "carried-crystal-chunk"})
         self.assertEqual(summaries["ember-dragon"]["bone_count"], 14)
         self.assertEqual(summaries["moth-hart"]["bone_count"], 21)
         self.assertEqual(summaries["toasty"]["bone_count"], 11)
