@@ -1,0 +1,57 @@
+{
+ "entry_version": 1,
+ "name": "Carried Rock Chunk",
+ "slug": "carried-rock-chunk",
+ "source_concept": "media-generation-underreach-carried-rock-chunk-0-3e4c39b1-5caa-45c8-b0c3-a7be844ca40f.webp",
+ "asset_file": "carried-rock-chunk.glb",
+ "asset_location": "outputs/<slug>/ (local; not in git)",
+ "sha256": "dba19b5fe8ea1e3390645753a44b75acd73fcb441b4275b709069542ec1c2a7a",
+ "bytes": 10996880,
+ "counts": {
+  "verts": 27714,
+  "faces": 54114,
+  "raw_mesh_verts": 997068,
+  "raw_mesh_faces": 1291338
+ },
+ "bones": [],
+ "actions": [],
+ "provenance": {
+  "mesh_model": "tencent/Hunyuan3D-2 hunyuan3d-dit-v2-0",
+  "texture_model": "tencent/Hunyuan3D-2 hunyuan3d-paint-v2-0",
+  "rigged": false,
+  "rig_template": null,
+  "weight_method": null,
+  "gpu_host": {
+   "hostname": "AthenZ971",
+   "agent": "1.4.0"
+  },
+  "mesh_stage": {
+   "resumed": true
+  },
+  "texture_stage": {
+   "runner": {
+    "name": "carried-rock-chunk_texture",
+    "exit_code": 0,
+    "seconds": 1792.35,
+    "baseline_vram_mib": 1585,
+    "peak_vram_mib": 11291,
+    "peak_delta_mib": 9706,
+    "vram_after_exit_mib": 1553,
+    "n_samples": 3864,
+    "job_state": "detached-adopted",
+    "adoption_note": "stage relaunched detached 2026-12-04 (Start-Process, stage_runner PID 26460) against the lab spec written 2026-11-16; adopted from the lab hash-verified (textured.glb sha256 ebc687b94fb9f83371c72c96717997fc02f1568e25bc30f5f2f821c78c3d8159, 40,590,732 bytes)"
+   },
+   "stats": {
+    "stage": "texture",
+    "model": "tencent/Hunyuan3D-2 hunyuan3d-paint-v2-0",
+    "verts": 997068,
+    "faces": 1291348,
+    "load_s": 110.64,
+    "texture_s": 1658.05,
+    "total_s": 1769.68,
+    "torch_peak_mib": 9912.7,
+    "output": "D:\\asset-forge-lab\\out\\gab\\carried-rock-chunk\\textured.glb"
+   }
+  }
+ }
+}
