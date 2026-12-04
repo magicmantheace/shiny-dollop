@@ -1,0 +1,57 @@
+{
+ "entry_version": 1,
+ "name": "Carried Oil Flask",
+ "slug": "carried-oil-flask",
+ "source_concept": "media-generation-media-generation-underreach-ca-0-0652a4d2-dd23-40a1-8bca-48c3a3096147.webp",
+ "asset_file": "carried-oil-flask.glb",
+ "asset_location": "outputs/<slug>/ (local; not in git)",
+ "sha256": "25bd8fc560db85af1a53b7211b089b6465040402044e30e9ebdb660f43533c4f",
+ "bytes": 10508080,
+ "counts": {
+  "verts": 27005,
+  "faces": 53976,
+  "raw_mesh_verts": 637701,
+  "raw_mesh_faces": 833076
+ },
+ "bones": [],
+ "actions": [],
+ "provenance": {
+  "mesh_model": "tencent/Hunyuan3D-2 hunyuan3d-dit-v2-0",
+  "texture_model": "tencent/Hunyuan3D-2 hunyuan3d-paint-v2-0",
+  "rigged": false,
+  "rig_template": null,
+  "weight_method": null,
+  "gpu_host": {
+   "hostname": "AthenZ971",
+   "agent": "1.4.0"
+  },
+  "mesh_stage": {
+   "resumed": true
+  },
+  "texture_stage": {
+   "runner": {
+    "name": "carried-oil-flask_texture",
+    "exit_code": 0,
+    "seconds": 756.19,
+    "baseline_vram_mib": 1623,
+    "peak_vram_mib": 11370,
+    "peak_delta_mib": 9747,
+    "vram_after_exit_mib": 1591,
+    "n_samples": 1625,
+    "job_state": "detached-adopted",
+    "adoption_note": "in-job attempt cancelled at paint load per the established pattern; relaunched detached 2026-12-04 (stage_runner PID 1900); adopted from the lab hash-verified (textured.glb sha256 c5b08f84f4566cf1c27bbbf15271f4c7fd5b10b4b1bdd061058169788c729c3f, 27,430,900 bytes)"
+   },
+   "stats": {
+    "stage": "texture",
+    "model": "tencent/Hunyuan3D-2 hunyuan3d-paint-v2-0",
+    "verts": 637701,
+    "faces": 833076,
+    "load_s": 104.79,
+    "texture_s": 628.74,
+    "total_s": 734.31,
+    "torch_peak_mib": 9895.4,
+    "output": "D:\\asset-forge-lab\\out\\gab\\carried-oil-flask\\textured.glb"
+   }
+  }
+ }
+}
