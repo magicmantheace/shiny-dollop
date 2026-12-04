@@ -85,7 +85,7 @@ steadiness / tags all read off these):
 | Ore face rock | Veined rock block for faces | ✅ catalogued 2026-11-17 (`ore-face-rock-v2` a460f976…; unrigged prop — not yet in frontend use: frontend ore faces are still coloured-cube stand-ins, lands with the slice that swaps resource faces to models) |
 | Fungal node | Glowing mineable growth | ✅ catalogued 2026-11-16 (`fungal-node` cc75a873…; unrigged prop — not yet in frontend use: frontend fungal nodes are still coloured-cube stand-ins, lands with the slice that swaps resource faces to models) |
 | Crystal cluster | Crystal Dark resource face | ✅ catalogued 2026-12-04 (`crystal-cluster-dec` 82c7da77…; unrigged prop built from a DECIMATED COPY of the full-res master per Adam's 2026-11-16 ruling — master mesh preserved untextured in the lab + VM outputs; not yet in frontend use, lands with the slice that swaps resource faces to models) |
-| Carried-load props | Ore chunk / oil flask in hands while hauling | ⬜ |
+| Carried-load props | Ore chunk / oil flask in hands while hauling | ✅ catalogued 2026-12-04 — all four variants: `carried-rock-chunk` dba19b5f…, `carried-crystal-chunk` b4b2fcd6…, `carried-log-bundle` 65cfb905…, `carried-oil-flask` 25bd8fc5… (unrigged props — not yet in frontend use, lands with the carry slice) |
 
 ## 6. Band dressing & gate kit pieces
 
