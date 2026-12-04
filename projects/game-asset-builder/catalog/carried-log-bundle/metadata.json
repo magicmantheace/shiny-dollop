@@ -1,0 +1,57 @@
+{
+ "entry_version": 1,
+ "name": "Carried Log Bundle",
+ "slug": "carried-log-bundle",
+ "source_concept": "media-generation-media-generation-underreach-ca-0-f34db569-bbab-4254-b904-7a48215f1add.webp",
+ "asset_file": "carried-log-bundle.glb",
+ "asset_location": "outputs/<slug>/ (local; not in git)",
+ "sha256": "65cfb905642a5294a9ec6ff6abfec3fc1349ef356823488cb3b7d2bc50b06568",
+ "bytes": 12387512,
+ "counts": {
+  "verts": 29995,
+  "faces": 59756,
+  "raw_mesh_verts": 1089724,
+  "raw_mesh_faces": 1427988
+ },
+ "bones": [],
+ "actions": [],
+ "provenance": {
+  "mesh_model": "tencent/Hunyuan3D-2 hunyuan3d-dit-v2-0",
+  "texture_model": "tencent/Hunyuan3D-2 hunyuan3d-paint-v2-0",
+  "rigged": false,
+  "rig_template": null,
+  "weight_method": null,
+  "gpu_host": {
+   "hostname": "AthenZ971",
+   "agent": "1.4.0"
+  },
+  "mesh_stage": {
+   "resumed": true
+  },
+  "texture_stage": {
+   "runner": {
+    "name": "carried-log-bundle_texture",
+    "exit_code": 0,
+    "seconds": 7583.67,
+    "baseline_vram_mib": 1631,
+    "peak_vram_mib": 11360,
+    "peak_delta_mib": 9729,
+    "vram_after_exit_mib": 1610,
+    "n_samples": 16445,
+    "job_state": "detached-adopted",
+    "adoption_note": "in-job attempt cancelled at paint load per the established pattern; relaunched detached 2026-12-04 (stage_runner PID 24152); adopted from the lab hash-verified (textured.glb sha256 7a7229dd9cdb504708d61f290e8982fb7bb2b086c9abe69c26dfd1a0017e5c75, 44,864,644 bytes). Long bake: instrumented heartbeats advanced every 300s to 7,452s elapsed with CPU advancing and a flat 15.04 GB plateau throughout - a genuine rope-cavity bake, not a stall."
+   },
+   "stats": {
+    "stage": "texture",
+    "model": "tencent/Hunyuan3D-2 hunyuan3d-paint-v2-0",
+    "verts": 1089724,
+    "faces": 1427996,
+    "load_s": 106.8,
+    "texture_s": 7453.7,
+    "total_s": 7561.59,
+    "torch_peak_mib": 9917.6,
+    "output": "D:\\asset-forge-lab\\out\\gab\\carried-log-bundle\\textured.glb"
+   }
+  }
+ }
+}
