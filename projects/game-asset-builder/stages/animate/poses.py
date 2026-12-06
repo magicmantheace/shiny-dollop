@@ -828,6 +828,36 @@ def quad_bite(t: float) -> dict:
     }
 
 
+def quad_burst(t: float) -> dict:
+    """Fungal Ambusher signature: a burst from the ground — a long
+    low crouch (body sunk, legs folded, head tucked), then an
+    explosive upward eruption (root launches, legs drive down and
+    extend, spine arches, head throws up), then a heavy settle
+    back to rest. The eruption is fast: most of the clip is the
+    crouch and the settle, so the burst reads as a surprise."""
+    period = 2.0
+    tt = t % period
+    crouch = _smoothstep(tt / 0.5) * _smoothstep((0.95 - tt) / 0.45)
+    erupt = math.sin(math.pi * (tt - 0.5) / 0.55) if 0.5 <= tt <= 1.05 else 0.0
+    settle = _smoothstep((tt - 1.05) / 0.5) * _smoothstep((period - tt) / 0.45)
+    return {
+        **QREST,
+        "root_y": -0.055 * crouch + 0.15 * erupt - 0.02 * settle,
+        "spine_pitch": 0.05 * crouch - 0.09 * erupt,
+        "neck_pitch": 0.14 * crouch - 0.30 * erupt,
+        "head_pitch": 0.10 * crouch - 0.18 * erupt,
+        "leg.FL": 0.30 * crouch - 0.25 * erupt,
+        "leg.FR": 0.30 * crouch - 0.25 * erupt,
+        "leg.HL": 0.30 * crouch - 0.25 * erupt,
+        "leg.HR": 0.30 * crouch - 0.25 * erupt,
+        "leg2.FL": 0.35 * crouch - 0.15 * erupt,
+        "leg2.FR": 0.35 * crouch - 0.15 * erupt,
+        "leg2.HL": 0.35 * crouch - 0.15 * erupt,
+        "leg2.HR": 0.35 * crouch - 0.15 * erupt,
+        "tail_yaw": 0.12 * settle * math.sin(TAU * 2.0 * tt),
+    }
+
+
 def quad_wiggle(t: float) -> dict:
     """Axolotl-Capybara signature: a full-body happy wiggle — the
     sway travels root -> spine -> tail with phase lag, head
@@ -859,7 +889,8 @@ SIGNATURES = {
               "swing": (biped_swing, 1.6)},
     "quadruped": {"shiver": (quad_shiver, 1.6),
                   "wiggle": (quad_wiggle, 2.4),
-                  "bite": (quad_bite, 1.4)},
+                  "bite": (quad_bite, 1.4),
+                  "burst": (quad_burst, 2.0)},
     "snail": {},
 }
 

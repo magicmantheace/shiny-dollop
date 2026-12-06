@@ -203,6 +203,24 @@ class SignatureShapeTests(unittest.TestCase):
             for channel, value in pose.items():
                 self.assertLessEqual(abs(value), 0.65, channel)
 
+    def test_burst_crouches_then_erupts_up(self):
+        fn, seconds = poses.SIGNATURES["quadruped"]["burst"]
+        self.assertAlmostEqual(seconds, 2.0)
+        for channel, value in fn(0.0).items():
+            self.assertAlmostEqual(value, 0.0, places=6, msg=channel)
+        # Crouch: body sunk low, legs folded, head tucked.
+        crouch = fn(0.5)
+        self.assertLess(crouch["root_y"], -0.04)
+        self.assertGreater(crouch["leg2.FL"], 0.25)
+        # Eruption apex: root launched well above rest, legs extended.
+        apex = fn(0.78)
+        self.assertGreater(apex["root_y"], 0.1)
+        self.assertLess(apex["leg.FL"], -0.15)
+        for i in range(65):
+            pose = fn(i * seconds / 64)
+            for channel, value in pose.items():
+                self.assertLessEqual(abs(value), 0.65, channel)
+
     def test_wiggle_travels_to_the_tail(self):
         fn, seconds = poses.SIGNATURES["quadruped"]["wiggle"]
         peak = max(fn(i * seconds / 96)["tail_yaw"] for i in range(97))
