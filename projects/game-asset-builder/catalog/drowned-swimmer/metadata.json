@@ -1,0 +1,274 @@
+{
+ "entry_version": 1,
+ "name": "Drowned Swimmer",
+ "slug": "drowned-swimmer",
+ "source_concept": "media-generation-underreach-drowned-swimmer-con-0-2bb6f37d-8d19-4fae-86fc-e7e2bf886dab.webp",
+ "asset_file": "drowned-swimmer.glb",
+ "asset_location": "outputs/<slug>/ (local; not in git)",
+ "sha256": "bb66f943ad791040001cddbb2d86fd3261fd0df99f2efce83e862175084edde5",
+ "bytes": 21950692,
+ "counts": {
+  "verts": 52697,
+  "faces": 100000,
+  "raw_mesh_verts": 277322,
+  "raw_mesh_faces": 355924
+ },
+ "bones": [
+  "root",
+  "spine",
+  "hips",
+  "neck",
+  "head",
+  "leg.FL",
+  "leg2.FL",
+  "leg.HL",
+  "leg2.HL",
+  "leg.FR",
+  "leg2.FR",
+  "leg.HR",
+  "leg2.HR",
+  "tail.1",
+  "tail.2"
+ ],
+ "actions": [
+  "idle",
+  "run",
+  "swim",
+  "walk"
+ ],
+ "provenance": {
+  "mesh_model": "tencent/Hunyuan3D-2 hunyuan3d-dit-v2-0",
+  "texture_model": "tencent/Hunyuan3D-2 hunyuan3d-paint-v2-0",
+  "rigged": true,
+  "rig_template": "quadruped",
+  "signature_clip": "swim",
+  "weight_method": "distance-to-bone fallback (heat result rejected by skin_policy)",
+  "segmentation": {
+   "model": "P3-SAM (Tencent Hunyuan3D-Part)",
+   "parts": 13,
+   "proxy_faces": 50000,
+   "islands_relabelled": 66,
+   "separated_verts_added": 2697,
+   "labelled_verts": 52697
+  },
+  "label_map": {
+   "0": {
+    "dominant": "root",
+    "allowed": [
+     "head",
+     "hips",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": []
+   },
+   "1": {
+    "dominant": "root",
+    "allowed": [
+     "head",
+     "hips",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": []
+   },
+   "2": {
+    "dominant": "root",
+    "allowed": [
+     "head",
+     "hips",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": []
+   },
+   "3": {
+    "dominant": "root",
+    "allowed": [
+     "head",
+     "hips",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": []
+   },
+   "4": {
+    "dominant": "root",
+    "allowed": [
+     "head",
+     "hips",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": []
+   },
+   "5": {
+    "dominant": "root",
+    "allowed": [
+     "head",
+     "hips",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": []
+   },
+   "6": {
+    "dominant": "root",
+    "allowed": [
+     "head",
+     "hips",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": []
+   },
+   "7": {
+    "dominant": "root",
+    "allowed": [
+     "head",
+     "hips",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": []
+   },
+   "8": {
+    "dominant": "root",
+    "allowed": [
+     "head",
+     "hips",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": []
+   },
+   "9": {
+    "dominant": "root",
+    "allowed": [
+     "head",
+     "hips",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": []
+   },
+   "10": {
+    "dominant": "root",
+    "allowed": [
+     "head",
+     "hips",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": []
+   },
+   "11": {
+    "dominant": "root",
+    "allowed": [
+     "head",
+     "hips",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": []
+   },
+   "12": {
+    "dominant": "root",
+    "allowed": [
+     "head",
+     "hips",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": []
+   }
+  },
+  "gpu_host": {
+   "hostname": "AthenZ971",
+   "agent": "1.4.0"
+  },
+  "mesh_stage": {
+   "runner": {
+    "name": "drowned-swimmer_shape",
+    "exit_code": 0,
+    "seconds": 311.83,
+    "baseline_vram_mib": 2666,
+    "peak_vram_mib": 9049,
+    "peak_delta_mib": 6383,
+    "vram_after_exit_mib": 2606,
+    "n_samples": 669
+   },
+   "stats": {
+    "stage": "mesh",
+    "model": "tencent/Hunyuan3D-2 hunyuan3d-dit-v2-0",
+    "verts": 177962,
+    "faces": 355924,
+    "load_s": 117.23,
+    "inference_s": 163.79,
+    "total_s": 281.08,
+    "torch_peak_mib": 5707.8,
+    "output": "D:\\asset-forge-lab\\out\\gab\\drowned-swimmer\\shape.glb"
+   }
+  },
+  "texture_stage": {
+   "runner": {
+    "name": "drowned-swimmer_texture",
+    "exit_code": 0,
+    "seconds": 453.98,
+    "baseline_vram_mib": 2670,
+    "peak_vram_mib": 11540,
+    "peak_delta_mib": 8870,
+    "vram_after_exit_mib": 2627,
+    "n_samples": 979,
+    "job_state": "detached-adopted",
+    "adoption_note": "VM client killed by a runtime restart mid-bake; stage completed detached on the PC (exit 0); adopted from the lab hash-verified (textured.glb sha256 dfb5aad099b218812c0e98b936986517039ba914103eff55d772bff146cb41e4, 14,878,612 bytes)"
+   },
+   "stats": {
+    "stage": "texture",
+    "model": "tencent/Hunyuan3D-2 hunyuan3d-paint-v2-0",
+    "verts": 277322,
+    "faces": 355924,
+    "load_s": 106.07,
+    "texture_s": 317.99,
+    "total_s": 424.77,
+    "torch_peak_mib": 9877.6,
+    "output": "D:\\asset-forge-lab\\out\\gab\\drowned-swimmer\\textured.glb"
+   }
+  }
+ },
+ "clips": {
+  "idle": {
+   "frames": 115,
+   "fps": 24,
+   "seconds": 4.79
+  },
+  "run": {
+   "frames": 24,
+   "fps": 24,
+   "seconds": 1.0
+  },
+  "swim": {
+   "frames": 58,
+   "fps": 24,
+   "seconds": 2.42
+  },
+  "walk": {
+   "frames": 48,
+   "fps": 24,
+   "seconds": 2.0
+  }
+ }
+}
