@@ -911,6 +911,39 @@ def quad_headcock(t: float) -> dict:
     }
 
 
+def quad_vent(t: float) -> dict:
+    """Magma Creature signature: a heat-vent — the creature braces
+    (legs plant, body sinks slightly, head lowers as pressure
+    builds), then VENTS: a violent full-body shudder with the head
+    thrown up and the spine arched while the root shakes off the
+    heat, plates rattling, then a slow heavy settle as the glow
+    fades back. Most of the clip is the brace and the settle, so
+    the vent reads as a release, not a dance."""
+    period = 2.6
+    tt = t % period
+    brace = _smoothstep(tt / 0.45) * _smoothstep((1.15 - tt) / 0.35)
+    vent = _smoothstep((tt - 0.8) / 0.12) * _smoothstep((1.75 - tt) / 0.3)
+    settle = _smoothstep((tt - 1.75) / 0.45) * _smoothstep((period - tt) / 0.4)
+    shudder = vent * math.sin(TAU * 7.0 * tt)
+    return {
+        **QREST,
+        "root_y": -0.03 * brace + 0.02 * vent - 0.01 * settle + 0.006 * shudder,
+        "spine_pitch": 0.04 * brace - 0.10 * vent,
+        "neck_pitch": 0.12 * brace - 0.28 * vent,
+        "head_pitch": 0.08 * brace - 0.20 * vent,
+        "leg.FL": 0.18 * brace - 0.06 * vent,
+        "leg.FR": 0.18 * brace - 0.06 * vent,
+        "leg.HL": 0.18 * brace - 0.06 * vent,
+        "leg.HR": 0.18 * brace - 0.06 * vent,
+        "leg2.FL": 0.22 * brace - 0.04 * vent,
+        "leg2.FR": 0.22 * brace - 0.04 * vent,
+        "leg2.HL": 0.22 * brace - 0.04 * vent,
+        "leg2.HR": 0.22 * brace - 0.04 * vent,
+        "sway": 0.03 * shudder,
+        "tail_yaw": 0.20 * vent * math.sin(TAU * 2.0 * tt) + 0.08 * settle * math.sin(TAU * tt),
+    }
+
+
 def quad_wiggle(t: float) -> dict:
     """Axolotl-Capybara signature: a full-body happy wiggle — the
     sway travels root -> spine -> tail with phase lag, head
@@ -945,7 +978,8 @@ SIGNATURES = {
                   "bite": (quad_bite, 1.4),
                   "burst": (quad_burst, 2.0),
                   "swim": (quad_swim, 2.4),
-                  "headcock": (quad_headcock, 2.8)},
+                  "headcock": (quad_headcock, 2.8),
+                  "vent": (quad_vent, 2.6)},
     "snail": {},
 }
 

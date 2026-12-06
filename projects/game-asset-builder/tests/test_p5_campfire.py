@@ -260,6 +260,25 @@ class SignatureShapeTests(unittest.TestCase):
             for channel, value in pose.items():
                 self.assertLessEqual(abs(value), 0.65, channel)
 
+
+    def test_vent_braces_then_shudders_up(self):
+        fn, seconds = poses.SIGNATURES["quadruped"]["vent"]
+        self.assertAlmostEqual(seconds, 2.6)
+        for channel, value in fn(0.0).items():
+            self.assertAlmostEqual(value, 0.0, places=6, msg=channel)
+        # Brace: legs plant and the head lowers before the vent.
+        brace = fn(0.55)
+        self.assertGreater(brace["leg.FL"], 0.1)
+        self.assertGreater(brace["neck_pitch"], 0.08)
+        # Vent: head thrown up (negative pitch), spine arched.
+        vented = fn(1.2)
+        self.assertLess(vented["neck_pitch"], -0.15)
+        self.assertLess(vented["spine_pitch"], -0.05)
+        for i in range(65):
+            pose = fn(i * seconds / 64)
+            for channel, value in pose.items():
+                self.assertLessEqual(abs(value), 0.65, channel)
+
     def test_wiggle_travels_to_the_tail(self):
         fn, seconds = poses.SIGNATURES["quadruped"]["wiggle"]
         peak = max(fn(i * seconds / 96)["tail_yaw"] for i in range(97))
