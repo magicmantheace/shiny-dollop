@@ -1,0 +1,201 @@
+{
+ "entry_version": 1,
+ "name": "Fungal Ambusher",
+ "slug": "fungal-ambusher",
+ "source_concept": "media-generation-underreach-fungal-ambusher-con-0-de683e5e-05fc-4bb4-b90a-3f11856bbc7c.webp",
+ "asset_file": "fungal-ambusher.glb",
+ "asset_location": "outputs/<slug>/ (local; not in git)",
+ "sha256": "591b8ebe873f8bb5a1fbbfb3deab15c59a5cf8fce85bf499692ad050df640f6c",
+ "bytes": 21460484,
+ "counts": {
+  "verts": 45361,
+  "faces": 89694,
+  "raw_mesh_verts": 594428,
+  "raw_mesh_faces": 756732
+ },
+ "bones": [
+  "root",
+  "spine",
+  "hips",
+  "neck",
+  "head",
+  "leg.FL",
+  "leg2.FL",
+  "leg.HL",
+  "leg2.HL",
+  "leg.FR",
+  "leg2.FR",
+  "leg.HR",
+  "leg2.HR",
+  "tail.1",
+  "tail.2"
+ ],
+ "actions": [
+  "burst",
+  "idle",
+  "run",
+  "walk"
+ ],
+ "provenance": {
+  "mesh_model": "tencent/Hunyuan3D-2 hunyuan3d-dit-v2-0",
+  "texture_model": "tencent/Hunyuan3D-2 hunyuan3d-paint-v2-0",
+  "rigged": true,
+  "rig_template": "quadruped",
+  "signature_clip": "burst",
+  "weight_method": "bone-heat (automatic weights); geodesic distance veto (factor 0.85, floor 0.19); label-aware veto (P3-SAM parts, 7985 entries vetoed by label); distance rescue on 10136 verts",
+  "segmentation": {
+   "model": "P3-SAM (Tencent Hunyuan3D-Part)",
+   "parts": 5,
+   "proxy_faces": 50000,
+   "islands_relabelled": 17,
+   "separated_verts_added": 520,
+   "labelled_verts": 45361
+  },
+  "label_map": {
+   "0": {
+    "dominant": "leg2.HL",
+    "allowed": [
+     "head",
+     "leg.HL",
+     "leg2.HL",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.FL",
+     "leg2.FL",
+     "leg2.FR"
+    ]
+   },
+   "1": {
+    "dominant": "leg2.FL",
+    "allowed": [
+     "head",
+     "leg.FL",
+     "leg2.FL",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg2.FR",
+     "leg2.HL"
+    ]
+   },
+   "2": {
+    "dominant": "leg.FL",
+    "allowed": [
+     "head",
+     "leg.FL",
+     "leg.FR",
+     "leg.HL",
+     "leg.HR",
+     "leg2.FL",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg2.FR",
+     "leg2.HL"
+    ]
+   },
+   "3": {
+    "dominant": "leg2.FL",
+    "allowed": [
+     "head",
+     "leg.FL",
+     "leg2.FL",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg2.FR",
+     "leg2.HL"
+    ]
+   },
+   "4": {
+    "dominant": "leg2.FR",
+    "allowed": [
+     "head",
+     "leg.FR",
+     "leg2.FR",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.FL",
+     "leg2.FL",
+     "leg2.HL"
+    ]
+   }
+  },
+  "gpu_host": {
+   "hostname": "AthenZ971",
+   "agent": "1.4.0"
+  },
+  "mesh_stage": {
+   "runner": {
+    "name": "fungal-ambusher_shape",
+    "exit_code": 0,
+    "seconds": 349.9,
+    "baseline_vram_mib": 3101,
+    "peak_vram_mib": 9410,
+    "peak_delta_mib": 6309,
+    "vram_after_exit_mib": 2967,
+    "n_samples": 747
+   },
+   "stats": {
+    "stage": "mesh",
+    "model": "tencent/Hunyuan3D-2 hunyuan3d-dit-v2-0",
+    "verts": 378376,
+    "faces": 756740,
+    "load_s": 124.52,
+    "inference_s": 164.07,
+    "total_s": 288.66,
+    "torch_peak_mib": 5707.8,
+    "output": "D:\\asset-forge-lab\\out\\gab\\fungal-ambusher\\shape.glb"
+   }
+  },
+  "texture_stage": {
+   "runner": {
+    "name": "fungal-ambusher_texture",
+    "exit_code": 0,
+    "seconds": 967.32,
+    "baseline_vram_mib": 2899,
+    "peak_vram_mib": 11435,
+    "peak_delta_mib": 8536,
+    "vram_after_exit_mib": 2913,
+    "n_samples": 2086,
+    "job_state": "detached-adopted",
+    "adoption_note": "in-job attempt died at the bridge job cap with the client (result-fetch failure, no output); relaunched detached 2026-12-06 (stage_runner PID 29116) against the client-written lab spec; adopted from the lab hash-verified (textured.glb sha256 dcd77e6ec8393d4e353d650465500597bcd7bda7b9f49aa074028c7c0b307ba9, 27,273,480 bytes)"
+   },
+   "stats": null
+  }
+ },
+ "clips": {
+  "burst": {
+   "frames": 48,
+   "fps": 24,
+   "seconds": 2.0
+  },
+  "idle": {
+   "frames": 115,
+   "fps": 24,
+   "seconds": 4.79
+  },
+  "run": {
+   "frames": 24,
+   "fps": 24,
+   "seconds": 1.0
+  },
+  "walk": {
+   "frames": 48,
+   "fps": 24,
+   "seconds": 2.0
+  }
+ }
+}
