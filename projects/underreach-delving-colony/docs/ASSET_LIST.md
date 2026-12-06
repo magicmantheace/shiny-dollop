@@ -37,7 +37,7 @@ terrain is dressing and kit pieces per band.
 | Deep lurker | Rigged quadruped, large; idle/walk/run + lunge | ✅ catalogued 2026-11-12 as gloam-lurker (clips idle/walk/run/shiver; leg-separation gates passed) and in frontend use — ember-dragon stand-in retired |
 | Shallows starter creature | Small cave beast, quadruped | ✅ catalogued 2026-12-06 as shaleback-scuttler (Shaleback Scuttler — shale-plated quadruped, clips idle/walk/run/shiver; leg-separation posed gate passed, catalogued 4fda545e…) — catalogue-only, no critter slot wired for this kind yet |
 | Fungal ambusher | Spore-hulk quadruped; burst-from-ground signature | ✅ catalogued 2026-12-06 as fungal-ambusher (Sporehulk — mushroom-cap armoured quadruped, clips idle/walk/run/burst; leg-separation posed gate passed, catalogued 591b8ebe…) — catalogue-only, no critter slot wired for this kind yet |
-| Drowned swimmer | Eel-like swimmer rig | ⬜ design TBD |
+| Drowned swimmer | Eel-like swimmer rig | ✅ catalogued 2026-12-06 as drowned-swimmer (Silt Eel — eel-like swimmer, clips idle/walk/run/swim; leg-separation posed gate passed, catalogued bb66f943…) — catalogue-only, no critter slot wired for this kind yet |
 | Crystal sound-hunter | Blind quadruped, huge ears; head-cock signature | ⬜ design TBD |
 | Magma creature | Basalt-plated quadruped | ⬜ design TBD |
 
