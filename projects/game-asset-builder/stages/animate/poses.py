@@ -858,6 +858,35 @@ def quad_burst(t: float) -> dict:
     }
 
 
+def quad_swim(t: float) -> dict:
+    """Drowned Swimmer signature: a sustained swimming undulation —
+    a lateral sway wave travels root -> spine -> tail with phase
+    lag (the eel drive), the head counter-sways to hold its line,
+    and the four flipper limbs paddle in diagonal pairs, front pair
+    leading the hind pair by a quarter cycle. Two full wave cycles
+    per clip so the loop reads as continuous swimming."""
+    period = 2.4
+    ph = t / period
+    wave = TAU * 2.0 * ph
+    return {
+        **QREST,
+        "sway": 0.12 * math.sin(wave),
+        "spine_pitch": 0.04 * math.sin(wave - 0.5),
+        "tail_yaw": 0.42 * math.sin(wave - 1.1),
+        "neck_pitch": -0.04 * math.sin(wave + 0.4),
+        "head_pitch": 0.03 * math.sin(wave + 0.8),
+        "root_y": 0.012 * math.sin(2.0 * wave),
+        "leg.FL": 0.30 * math.sin(wave - 0.3),
+        "leg.HR": 0.30 * math.sin(wave - 0.3),
+        "leg.FR": 0.30 * math.sin(wave - 0.3 - math.pi / 2.0),
+        "leg.HL": 0.30 * math.sin(wave - 0.3 - math.pi / 2.0),
+        "leg2.FL": 0.35 * math.sin(wave - 0.8),
+        "leg2.HR": 0.35 * math.sin(wave - 0.8),
+        "leg2.FR": 0.35 * math.sin(wave - 0.8 - math.pi / 2.0),
+        "leg2.HL": 0.35 * math.sin(wave - 0.8 - math.pi / 2.0),
+    }
+
+
 def quad_wiggle(t: float) -> dict:
     """Axolotl-Capybara signature: a full-body happy wiggle — the
     sway travels root -> spine -> tail with phase lag, head
@@ -890,7 +919,8 @@ SIGNATURES = {
     "quadruped": {"shiver": (quad_shiver, 1.6),
                   "wiggle": (quad_wiggle, 2.4),
                   "bite": (quad_bite, 1.4),
-                  "burst": (quad_burst, 2.0)},
+                  "burst": (quad_burst, 2.0),
+                  "swim": (quad_swim, 2.4)},
     "snail": {},
 }
 

@@ -221,6 +221,24 @@ class SignatureShapeTests(unittest.TestCase):
             for channel, value in pose.items():
                 self.assertLessEqual(abs(value), 0.65, channel)
 
+    def test_swim_undulates_and_paddles(self):
+        fn, seconds = poses.SIGNATURES["quadruped"]["swim"]
+        self.assertAlmostEqual(seconds, 2.4)
+        for channel, value in fn(0.0).items():
+            self.assertAlmostEqual(value, 0.0, places=6, msg=channel)
+        # The tail wave peaks well off rest (the eel drive).
+        peak = max(fn(i * seconds / 96)["tail_yaw"] for i in range(97))
+        self.assertGreater(peak, 0.35)
+        # Flippers paddle: leg channels swing both ways over a cycle.
+        leg_peak = max(fn(i * seconds / 96)["leg.FL"] for i in range(97))
+        leg_trough = min(fn(i * seconds / 96)["leg.FL"] for i in range(97))
+        self.assertGreater(leg_peak, 0.2)
+        self.assertLess(leg_trough, -0.2)
+        for i in range(65):
+            pose = fn(i * seconds / 64)
+            for channel, value in pose.items():
+                self.assertLessEqual(abs(value), 0.65, channel)
+
     def test_wiggle_travels_to_the_tail(self):
         fn, seconds = poses.SIGNATURES["quadruped"]["wiggle"]
         peak = max(fn(i * seconds / 96)["tail_yaw"] for i in range(97))
