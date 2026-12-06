@@ -142,7 +142,8 @@ class CatalogDataTests(unittest.TestCase):
                                           "carried-crystal-chunk",
                                           "carried-log-bundle",
                                           "carried-oil-flask",
-                                          "shaleback-scuttler"})
+                                          "shaleback-scuttler",
+                                          "fungal-ambusher"})
         self.assertEqual(summaries["ember-dragon"]["bone_count"], 14)
         self.assertEqual(summaries["moth-hart"]["bone_count"], 21)
         self.assertEqual(summaries["toasty"]["bone_count"], 11)
