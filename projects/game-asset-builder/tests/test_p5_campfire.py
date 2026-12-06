@@ -224,8 +224,10 @@ class SignatureShapeTests(unittest.TestCase):
     def test_swim_undulates_and_paddles(self):
         fn, seconds = poses.SIGNATURES["quadruped"]["swim"]
         self.assertAlmostEqual(seconds, 2.4)
+        # A continuous loop: the pose at the period matches t=0.
         for channel, value in fn(0.0).items():
-            self.assertAlmostEqual(value, 0.0, places=6, msg=channel)
+            self.assertAlmostEqual(value, fn(seconds)[channel], places=6,
+                                   msg=channel)
         # The tail wave peaks well off rest (the eel drive).
         peak = max(fn(i * seconds / 96)["tail_yaw"] for i in range(97))
         self.assertGreater(peak, 0.35)
