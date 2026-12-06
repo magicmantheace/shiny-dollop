@@ -241,6 +241,25 @@ class SignatureShapeTests(unittest.TestCase):
             for channel, value in pose.items():
                 self.assertLessEqual(abs(value), 0.65, channel)
 
+    def test_headcock_holds_two_cocks(self):
+        fn, seconds = poses.SIGNATURES["quadruped"]["headcock"]
+        self.assertAlmostEqual(seconds, 2.8)
+        for channel, value in fn(0.0).items():
+            self.assertAlmostEqual(value, 0.0, places=6, msg=channel)
+        # First cock held at its plateau; second cock mirrors sway.
+        cock_a = fn(0.7)
+        self.assertGreater(cock_a["head_pitch"], 0.15)
+        self.assertGreater(cock_a["sway"], 0.04)
+        cock_b = fn(1.9)
+        self.assertGreater(cock_b["neck_pitch"], 0.1)
+        self.assertLess(cock_b["sway"], -0.04)
+        # Between cocks the head returns near rest.
+        self.assertLess(abs(fn(1.3)["head_pitch"]), 0.05)
+        for i in range(65):
+            pose = fn(i * seconds / 64)
+            for channel, value in pose.items():
+                self.assertLessEqual(abs(value), 0.65, channel)
+
     def test_wiggle_travels_to_the_tail(self):
         fn, seconds = poses.SIGNATURES["quadruped"]["wiggle"]
         peak = max(fn(i * seconds / 96)["tail_yaw"] for i in range(97))

@@ -887,6 +887,30 @@ def quad_swim(t: float) -> dict:
     }
 
 
+def quad_headcock(t: float) -> dict:
+    """Crystal Sound-Hunter signature: a listening head-cock — the
+    hunter freezes, cocks its head sharply toward a sound (neck
+    drops and twists via sway, head pitches down-in), HOLDS the
+    cock while the ears would swivel, then cocks to the other side
+    and holds again before settling back to a still listen. The
+    quadruped channel set has no head roll, so the cock reads
+    through the neck/head pitch pair plus a lateral sway shift —
+    two held plateaus, not a wobble."""
+    period = 2.8
+    tt = t % period
+    cock_a = _smoothstep((tt - 0.25) / 0.18) * _smoothstep((1.15 - tt) / 0.18)
+    cock_b = _smoothstep((tt - 1.45) / 0.18) * _smoothstep((2.35 - tt) / 0.18)
+    return {
+        **QREST,
+        "neck_pitch": 0.16 * cock_a + 0.16 * cock_b,
+        "head_pitch": 0.22 * cock_a - 0.05 * cock_b,
+        "sway": 0.07 * cock_a - 0.07 * cock_b,
+        "spine_pitch": 0.03 * cock_a + 0.03 * cock_b,
+        "root_y": -0.008 * cock_a - 0.008 * cock_b,
+        "tail_yaw": 0.10 * math.sin(TAU * tt / period),
+    }
+
+
 def quad_wiggle(t: float) -> dict:
     """Axolotl-Capybara signature: a full-body happy wiggle — the
     sway travels root -> spine -> tail with phase lag, head
@@ -920,7 +944,8 @@ SIGNATURES = {
                   "wiggle": (quad_wiggle, 2.4),
                   "bite": (quad_bite, 1.4),
                   "burst": (quad_burst, 2.0),
-                  "swim": (quad_swim, 2.4)},
+                  "swim": (quad_swim, 2.4),
+                  "headcock": (quad_headcock, 2.8)},
     "snail": {},
 }
 
