@@ -1,0 +1,432 @@
+{
+ "entry_version": 1,
+ "name": "Crystal Sound Hunter",
+ "slug": "crystal-sound-hunter",
+ "source_concept": "media-generation-underreach-crystal-sound-hunte-0-d5551eee-b3d1-4b7d-9b19-1c7b0ae9c0c3.webp",
+ "asset_file": "crystal-sound-hunter.glb",
+ "asset_location": "outputs/<slug>/ (local; not in git)",
+ "sha256": "61619678b8beb739fb1e9b119abb6a2b40e0a52573dc4e9b0aa3299c2134a09b",
+ "bytes": 20073416,
+ "counts": {
+  "verts": 46895,
+  "faces": 89976,
+  "raw_mesh_verts": 154748,
+  "raw_mesh_faces": 196392
+ },
+ "bones": [
+  "root",
+  "spine",
+  "hips",
+  "neck",
+  "head",
+  "leg.FL",
+  "leg2.FL",
+  "leg.HL",
+  "leg2.HL",
+  "leg.FR",
+  "leg2.FR",
+  "leg.HR",
+  "leg2.HR",
+  "tail.1",
+  "tail.2"
+ ],
+ "actions": [
+  "headcock",
+  "idle",
+  "run",
+  "walk"
+ ],
+ "provenance": {
+  "mesh_model": "tencent/Hunyuan3D-2 hunyuan3d-dit-v2-0",
+  "texture_model": "tencent/Hunyuan3D-2 hunyuan3d-paint-v2-0",
+  "rigged": true,
+  "rig_template": "quadruped",
+  "signature_clip": "headcock",
+  "weight_method": "distance-to-bone fallback (heat result rejected by skin_policy)",
+  "segmentation": {
+   "model": "P3-SAM (Tencent Hunyuan3D-Part)",
+   "parts": 16,
+   "proxy_faces": 49999,
+   "islands_relabelled": 46,
+   "separated_verts_added": 1905,
+   "labelled_verts": 46895
+  },
+  "label_map": {
+   "0": {
+    "dominant": "leg.FL",
+    "allowed": [
+     "head",
+     "leg.FL",
+     "leg2.FL",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.HL",
+     "leg.HR",
+     "leg2.FR",
+     "leg2.HL",
+     "tail.2"
+    ]
+   },
+   "1": {
+    "dominant": "leg.HL",
+    "allowed": [
+     "head",
+     "hips",
+     "leg.HL",
+     "leg2.HL",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.FL",
+     "leg.HR",
+     "leg2.FL",
+     "leg2.FR",
+     "tail.2"
+    ]
+   },
+   "2": {
+    "dominant": "leg2.FL",
+    "allowed": [
+     "head",
+     "leg.FL",
+     "leg2.FL",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.HL",
+     "leg.HR",
+     "leg2.FR",
+     "leg2.HL",
+     "tail.2"
+    ]
+   },
+   "3": {
+    "dominant": "leg2.HL",
+    "allowed": [
+     "head",
+     "leg.HL",
+     "leg2.HL",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.FL",
+     "leg.HR",
+     "leg2.FL",
+     "leg2.FR",
+     "tail.2"
+    ]
+   },
+   "4": {
+    "dominant": "leg.HL",
+    "allowed": [
+     "head",
+     "hips",
+     "leg.HL",
+     "leg2.HL",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.FL",
+     "leg.HR",
+     "leg2.FL",
+     "leg2.FR",
+     "tail.2"
+    ]
+   },
+   "5": {
+    "dominant": "leg2.FR",
+    "allowed": [
+     "head",
+     "leg.FR",
+     "leg2.FR",
+     "leg2.HR",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.FL",
+     "leg.HL",
+     "leg.HR",
+     "leg2.FL",
+     "leg2.HL",
+     "tail.2"
+    ]
+   },
+   "6": {
+    "dominant": "leg2.HL",
+    "allowed": [
+     "head",
+     "leg.HL",
+     "leg2.HL",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.FL",
+     "leg.HR",
+     "leg2.FL",
+     "leg2.FR",
+     "tail.2"
+    ]
+   },
+   "7": {
+    "dominant": "leg2.FL",
+    "allowed": [
+     "head",
+     "leg.FL",
+     "leg2.FL",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.HL",
+     "leg.HR",
+     "leg2.FR",
+     "leg2.HL",
+     "tail.2"
+    ]
+   },
+   "8": {
+    "dominant": "tail.2",
+    "allowed": [
+     "head",
+     "leg2.HR",
+     "neck",
+     "root",
+     "spine",
+     "tail.1",
+     "tail.2"
+    ],
+    "forbidden": [
+     "leg.FL",
+     "leg.HL",
+     "leg.HR",
+     "leg2.FL",
+     "leg2.FR",
+     "leg2.HL"
+    ]
+   },
+   "9": {
+    "dominant": "leg2.FL",
+    "allowed": [
+     "head",
+     "leg.FL",
+     "leg2.FL",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.HL",
+     "leg.HR",
+     "leg2.FR",
+     "leg2.HL",
+     "tail.2"
+    ]
+   },
+   "10": {
+    "dominant": "leg.HR",
+    "allowed": [
+     "head",
+     "hips",
+     "leg.FR",
+     "leg.HR",
+     "leg2.HR",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.FL",
+     "leg.HL",
+     "leg2.FL",
+     "leg2.FR",
+     "leg2.HL",
+     "tail.2"
+    ]
+   },
+   "11": {
+    "dominant": "neck",
+    "allowed": [
+     "head",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.FL",
+     "leg.HL",
+     "leg.HR",
+     "leg2.FL",
+     "leg2.FR",
+     "leg2.HL",
+     "tail.2"
+    ]
+   },
+   "12": {
+    "dominant": "leg.HL",
+    "allowed": [
+     "head",
+     "hips",
+     "leg.HL",
+     "leg2.HL",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.FL",
+     "leg.HR",
+     "leg2.FL",
+     "leg2.FR",
+     "tail.2"
+    ]
+   },
+   "13": {
+    "dominant": "leg2.FL",
+    "allowed": [
+     "head",
+     "leg.FL",
+     "leg2.FL",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.HL",
+     "leg.HR",
+     "leg2.FR",
+     "leg2.HL",
+     "tail.2"
+    ]
+   },
+   "14": {
+    "dominant": "leg.HL",
+    "allowed": [
+     "head",
+     "hips",
+     "leg.HL",
+     "leg2.HL",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.FL",
+     "leg.HR",
+     "leg2.FL",
+     "leg2.FR",
+     "tail.2"
+    ]
+   },
+   "15": {
+    "dominant": "leg.FL",
+    "allowed": [
+     "head",
+     "leg.FL",
+     "leg2.FL",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.HL",
+     "leg.HR",
+     "leg2.FR",
+     "leg2.HL",
+     "tail.2"
+    ]
+   }
+  },
+  "gpu_host": {
+   "hostname": "AthenZ971",
+   "agent": "1.4.0"
+  },
+  "mesh_stage": {
+   "runner": {
+    "name": "crystal-sound-hunter_shape",
+    "exit_code": 0,
+    "seconds": 305.39,
+    "baseline_vram_mib": 2698,
+    "peak_vram_mib": 9086,
+    "peak_delta_mib": 6388,
+    "vram_after_exit_mib": 2644,
+    "n_samples": 656,
+    "job_state": "detached-adopted",
+    "adoption_note": "VM client died before fetching (2026-12-06 second session stop); stage had completed in the lab (exit 0); adopted 2026-12-06 third session hash-verified (shape.glb sha256 6bc290bf53ef77aebe5f2ca6079a01fff13cdc01c687394af1a6bf69b8bbb74e, 3,535,984 bytes)"
+   },
+   "stats": {
+    "stage": "mesh",
+    "model": "tencent/Hunyuan3D-2 hunyuan3d-dit-v2-0",
+    "verts": 98204,
+    "faces": 196396,
+    "load_s": 114.88,
+    "inference_s": 162.77,
+    "total_s": 277.68,
+    "torch_peak_mib": 5707.8,
+    "output": "D:\\asset-forge-lab\\out\\gab\\crystal-sound-hunter\\shape.glb"
+   }
+  },
+  "texture_stage": {
+   "runner": {
+    "name": "crystal-sound-hunter_texture",
+    "exit_code": 0,
+    "seconds": 457.73,
+    "baseline_vram_mib": 2660,
+    "peak_vram_mib": 11569,
+    "peak_delta_mib": 8909,
+    "vram_after_exit_mib": 2660,
+    "n_samples": 986,
+    "job_state": "done",
+    "job_stdout_tail": "{\"name\": \"crystal-sound-hunter_texture\", \"exit_code\": 0, \"seconds\": 457.73, \"baseline_vram_mib\": 2660, \"peak_vram_mib\": 11569, \"peak_delta_mib\": 8909, \"vram_after_exit_mib\": 2660, \"n_samples\": 986}\r\n"
+   },
+   "stats": {
+    "stage": "texture",
+    "model": "tencent/Hunyuan3D-2 hunyuan3d-paint-v2-0",
+    "verts": 154748,
+    "faces": 196396,
+    "load_s": 108.2,
+    "texture_s": 319.3,
+    "total_s": 428.23,
+    "torch_peak_mib": 9871.6,
+    "output": "D:\\asset-forge-lab\\out\\gab\\crystal-sound-hunter\\textured.glb"
+   }
+  }
+ },
+ "clips": {
+  "headcock": {
+   "frames": 67,
+   "fps": 24,
+   "seconds": 2.79
+  },
+  "idle": {
+   "frames": 115,
+   "fps": 24,
+   "seconds": 4.79
+  },
+  "run": {
+   "frames": 24,
+   "fps": 24,
+   "seconds": 1.0
+  },
+  "walk": {
+   "frames": 48,
+   "fps": 24,
+   "seconds": 2.0
+  }
+ }
+}
