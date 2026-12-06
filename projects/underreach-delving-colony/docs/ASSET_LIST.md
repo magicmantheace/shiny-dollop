@@ -39,7 +39,7 @@ terrain is dressing and kit pieces per band.
 | Fungal ambusher | Spore-hulk quadruped; burst-from-ground signature | ✅ catalogued 2026-12-06 as fungal-ambusher (Sporehulk — mushroom-cap armoured quadruped, clips idle/walk/run/burst; leg-separation posed gate passed, catalogued 591b8ebe…) — catalogue-only, no critter slot wired for this kind yet |
 | Drowned swimmer | Eel-like swimmer rig | ✅ catalogued 2026-12-06 as drowned-swimmer (Silt Eel — eel-like swimmer, clips idle/walk/run/swim; leg-separation posed gate passed, catalogued bb66f943…) — catalogue-only, no critter slot wired for this kind yet |
 | Crystal sound-hunter | Blind quadruped, huge ears; head-cock signature | ✅ catalogued 2026-12-06 as crystal-sound-hunter (Echo Stalker — lean blind quadruped, huge upright ears, clips idle/walk/run/headcock; leg-separation posed gate passed, catalogued 61619678…) — catalogue-only, no critter slot wired for this kind yet |
-| Magma creature | Basalt-plated quadruped | ⬜ design TBD |
+| Magma creature | Basalt-plated quadruped | ✅ catalogued 2026-12-06 as magma-creature (Cinderback — basalt-plated quadruped with magma-crack glow, clips idle/walk/run/vent; leg-separation posed gate passed, catalogued 2d90acdc…) — catalogue-only, no critter slot wired for this kind yet |
 
 ## 3. Lanterns & light infrastructure
 
