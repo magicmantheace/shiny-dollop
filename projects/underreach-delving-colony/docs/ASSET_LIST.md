@@ -35,7 +35,7 @@ terrain is dressing and kit pieces per band.
 |---|---|---|
 | Gloam rat | Rigged quadruped, small; idle/walk/run + bite lunge | ✅ catalogued 2026-11-13 as gloam-rat (clips idle/walk/run/bite — bite is a new builder signature; leg-separation gates passed) and in frontend use — critter rendering is kind-aware since 2026-11-13 |
 | Deep lurker | Rigged quadruped, large; idle/walk/run + lunge | ✅ catalogued 2026-11-12 as gloam-lurker (clips idle/walk/run/shiver; leg-separation gates passed) and in frontend use — ember-dragon stand-in retired |
-| Shallows starter creature | Small cave beast, quadruped | ⬜ design TBD |
+| Shallows starter creature | Small cave beast, quadruped | ✅ catalogued 2026-12-06 as shaleback-scuttler (Shaleback Scuttler — shale-plated quadruped, clips idle/walk/run/shiver; leg-separation posed gate passed, catalogued 4fda545e…) — catalogue-only, no critter slot wired for this kind yet |
 | Fungal ambusher | Spore-hulk quadruped; burst-from-ground signature | ⬜ design TBD |
 | Drowned swimmer | Eel-like swimmer rig | ⬜ design TBD |
 | Crystal sound-hunter | Blind quadruped, huge ears; head-cock signature | ⬜ design TBD |
