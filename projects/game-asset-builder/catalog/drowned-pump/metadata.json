@@ -1,0 +1,77 @@
+{
+ "entry_version": 1,
+ "name": "Drowned Pump",
+ "slug": "drowned-pump",
+ "source_concept": "media-generation-media-generation-underreach-dr-0-4cffb165-0300-4088-b777-d666d81bf514.webp",
+ "asset_file": "drowned-pump.glb",
+ "asset_location": "outputs/<slug>/ (local; not in git)",
+ "sha256": "3f422ee9ebfd3957079e012ead718fd531990edd44bfdce2c98c8818f2afca13",
+ "bytes": 10782052,
+ "counts": {
+  "verts": 29995,
+  "faces": 59754,
+  "raw_mesh_verts": 819704,
+  "raw_mesh_faces": 273318
+ },
+ "bones": [],
+ "actions": [],
+ "provenance": {
+  "mesh_model": "tencent/Hunyuan3D-2 hunyuan3d-dit-v2-0",
+  "texture_model": "tencent/Hunyuan3D-2 hunyuan3d-paint-v2-0",
+  "rigged": false,
+  "rig_template": null,
+  "weight_method": null,
+  "gpu_host": {
+   "hostname": "AthenZ971",
+   "agent": "1.4.0"
+  },
+  "mesh_stage": {
+   "runner": {
+    "name": "drowned-pump_shape",
+    "exit_code": 0,
+    "seconds": 309.16,
+    "baseline_vram_mib": 2658,
+    "peak_vram_mib": 9089,
+    "peak_delta_mib": 6431,
+    "vram_after_exit_mib": 2647,
+    "n_samples": 661
+   },
+   "stats": {
+    "stage": "mesh",
+    "model": "tencent/Hunyuan3D-2 hunyuan3d-dit-v2-0",
+    "verts": 414115,
+    "faces": 828244,
+    "load_s": 117.59,
+    "inference_s": 163.8,
+    "total_s": 281.52,
+    "torch_peak_mib": 5707.8,
+    "output": "D:\\asset-forge-lab\\out\\gab\\drowned-pump\\shape.glb"
+   },
+   "note": "Mesh stage exit 0, 309.16 runner s (third session, 2026-12-06); shape.glb sha256 cfc9b443455f32a68a7322a4671e11629986646abb6953a52db5ec81338f09ee, 14,909,096 B, adopted from the lab hash-verified. Full-res master preserved in VM outputs (shape.glb) and in the lab as shape-fullres-master.glb."
+  },
+  "texture_stage": {
+   "runner": {
+    "name": "drowned-pump_texture",
+    "exit_code": 0,
+    "seconds": 581.78,
+    "baseline_vram_mib": 2614,
+    "peak_vram_mib": 11521,
+    "peak_delta_mib": 8907,
+    "vram_after_exit_mib": 2614,
+    "n_samples": 1252
+   },
+   "stats": {
+    "stage": "texture",
+    "model": "tencent/Hunyuan3D-2 hunyuan3d-paint-v2-0",
+    "verts": 819704,
+    "faces": 273318,
+    "load_s": 86.17,
+    "texture_s": 472.82,
+    "total_s": 559.76,
+    "torch_peak_mib": 9886.0,
+    "output": "D:\\asset-forge-lab\\out\\gab\\drowned-pump\\textured.glb"
+   },
+   "note": "Texture painted on a 0.33-DECIMATED copy of the shape (828,244 -> 273,318 faces; decimated shape.glb sha256 1c6afee64f0132148e5023e825b3412e788e8e573ab770925a7389ea7b8c23ef) because the full-res shape deterministically crashed UV inpaint twice (exit 0xC0000005 in meshVerticeInpaint_smooth, 935.8 s each, fourth session) \u2014 the #31 decimation precedent. Detached stage_runner run 2026-12-06 fifth session: exit 0, 581.78 runner s; textured.glb sha256 438aa0101b8bd186bf9e8ee69603138398b90f01ae7a6fbdd8830efc0a1493f9, 24,002,964 B, adopted from the lab hash-verified. Prop finish decimated the textured mesh to the standard 30k-vert prop budget, so the shipped GLB derives from the decimated copy."
+  }
+ }
+}
