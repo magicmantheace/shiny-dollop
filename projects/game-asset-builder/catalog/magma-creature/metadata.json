@@ -1,0 +1,248 @@
+{
+ "entry_version": 1,
+ "name": "Magma Creature",
+ "slug": "magma-creature",
+ "source_concept": "media-generation-media-generation-underreach-ma-0-ae80733e-db04-42c2-96b5-4dd140460194.webp",
+ "asset_file": "magma-creature.glb",
+ "asset_location": "outputs/<slug>/ (local; not in git)",
+ "sha256": "2d90acdc5abaecc0da1c23bfb2a2e44373c05d2d70e411a2b308e916db110ba1",
+ "bytes": 21100844,
+ "counts": {
+  "verts": 46717,
+  "faces": 89826,
+  "raw_mesh_verts": 463265,
+  "raw_mesh_faces": 591264
+ },
+ "bones": [
+  "root",
+  "spine",
+  "hips",
+  "neck",
+  "head",
+  "leg.FL",
+  "leg2.FL",
+  "leg.HL",
+  "leg2.HL",
+  "leg.FR",
+  "leg2.FR",
+  "leg.HR",
+  "leg2.HR",
+  "tail.1",
+  "tail.2"
+ ],
+ "actions": [
+  "idle",
+  "run",
+  "vent",
+  "walk"
+ ],
+ "provenance": {
+  "mesh_model": "tencent/Hunyuan3D-2 hunyuan3d-dit-v2-0",
+  "texture_model": "tencent/Hunyuan3D-2 hunyuan3d-paint-v2-0",
+  "rigged": true,
+  "rig_template": "quadruped",
+  "signature_clip": "vent",
+  "weight_method": "distance-to-bone fallback (heat result rejected by skin_policy)",
+  "segmentation": {
+   "model": "P3-SAM (Tencent Hunyuan3D-Part)",
+   "parts": 7,
+   "proxy_faces": 49999,
+   "islands_relabelled": 54,
+   "separated_verts_added": 1802,
+   "labelled_verts": 46717
+  },
+  "label_map": {
+   "0": {
+    "dominant": "leg.FL",
+    "allowed": [
+     "head",
+     "leg.FL",
+     "leg2.FL",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.FR",
+     "leg.HL",
+     "leg2.HL"
+    ]
+   },
+   "1": {
+    "dominant": "leg.HL",
+    "allowed": [
+     "head",
+     "hips",
+     "leg.HL",
+     "leg2.HL",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.FL",
+     "leg.FR",
+     "leg2.FL"
+    ]
+   },
+   "2": {
+    "dominant": "leg.FR",
+    "allowed": [
+     "head",
+     "leg.FR",
+     "leg.HR",
+     "leg2.FR",
+     "leg2.HR",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.FL",
+     "leg.HL",
+     "leg2.FL",
+     "leg2.HL"
+    ]
+   },
+   "3": {
+    "dominant": "leg2.FL",
+    "allowed": [
+     "head",
+     "leg.FL",
+     "leg2.FL",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.FR",
+     "leg.HL",
+     "leg2.HL"
+    ]
+   },
+   "4": {
+    "dominant": "leg2.HL",
+    "allowed": [
+     "head",
+     "leg.HL",
+     "leg2.HL",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.FL",
+     "leg.FR",
+     "leg2.FL"
+    ]
+   },
+   "5": {
+    "dominant": "root",
+    "allowed": [
+     "head",
+     "hips",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.FL",
+     "leg.FR",
+     "leg.HL",
+     "leg2.FL",
+     "leg2.HL"
+    ]
+   },
+   "6": {
+    "dominant": "leg.FL",
+    "allowed": [
+     "head",
+     "leg.FL",
+     "leg2.FL",
+     "neck",
+     "root",
+     "spine"
+    ],
+    "forbidden": [
+     "leg.FR",
+     "leg.HL",
+     "leg2.HL"
+    ]
+   }
+  },
+  "gpu_host": {
+   "hostname": "AthenZ971",
+   "agent": "1.4.0"
+  },
+  "mesh_stage": {
+   "runner": {
+    "name": "magma-creature_shape",
+    "exit_code": 0,
+    "seconds": 312.96,
+    "baseline_vram_mib": 2696,
+    "peak_vram_mib": 9101,
+    "peak_delta_mib": 6405,
+    "vram_after_exit_mib": 2658,
+    "n_samples": 673
+   },
+   "stats": {
+    "stage": "mesh",
+    "model": "tencent/Hunyuan3D-2 hunyuan3d-dit-v2-0",
+    "verts": 295640,
+    "faces": 591264,
+    "load_s": 118.79,
+    "inference_s": 163.49,
+    "total_s": 282.36,
+    "torch_peak_mib": 5707.8,
+    "output": "D:\\asset-forge-lab\\out\\gab\\magma-creature\\shape.glb"
+   }
+  },
+  "texture_stage": {
+   "runner": {
+    "name": "magma-creature_texture",
+    "exit_code": 0,
+    "seconds": 624.56,
+    "baseline_vram_mib": 2658,
+    "peak_vram_mib": 11545,
+    "peak_delta_mib": 8887,
+    "vram_after_exit_mib": 2658,
+    "n_samples": 1344,
+    "job_state": "done",
+    "job_stdout_tail": "{\"name\": \"magma-creature_texture\", \"exit_code\": 0, \"seconds\": 624.56, \"baseline_vram_mib\": 2658, \"peak_vram_mib\": 11545, \"peak_delta_mib\": 8887, \"vram_after_exit_mib\": 2658, \"n_samples\": 1344}\r\n"
+   },
+   "stats": {
+    "stage": "texture",
+    "model": "tencent/Hunyuan3D-2 hunyuan3d-paint-v2-0",
+    "verts": 463265,
+    "faces": 591264,
+    "load_s": 107.07,
+    "texture_s": 487.99,
+    "total_s": 595.78,
+    "torch_peak_mib": 9886.5,
+    "output": "D:\\asset-forge-lab\\out\\gab\\magma-creature\\textured.glb"
+   }
+  }
+ },
+ "clips": {
+  "idle": {
+   "frames": 115,
+   "fps": 24,
+   "seconds": 4.79
+  },
+  "run": {
+   "frames": 24,
+   "fps": 24,
+   "seconds": 1.0
+  },
+  "vent": {
+   "frames": 62,
+   "fps": 24,
+   "seconds": 2.58
+  },
+  "walk": {
+   "frames": 48,
+   "fps": 24,
+   "seconds": 2.0
+  }
+ }
+}
