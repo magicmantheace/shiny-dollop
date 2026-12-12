@@ -16,7 +16,12 @@ fall back to the plain dark window.
 
 Kill-switch semantics for the form this process owns: the floating
 window IS the visible indicator, and stopping it (the x control or
-the right-click menu) stops the supervisor AND the agent.
+the right-click menu) stops the supervisor AND the agent. The
+right-click menu also offers "Restart bridge": it cycles only the
+agent child (Supervisor.restart_agent) and lets the supervisor
+loop bring it back — the window stays up and the kill switch stays
+unset. Attach mode has no Restart item: the window owns nothing
+there, so there is nothing of its own to restart.
 
 Attach mode (v1.1): if a bridge core is already running — the
 headless boot form (supervisor.py --headless under the boot task) or
@@ -392,6 +397,8 @@ class AvatarWindow:
                 label="Close avatar (bridge keeps running)",
                 command=self.stop)
         else:
+            self.menu.add_command(label="Restart bridge",
+                                  command=self.restart)
             self.menu.add_command(label="Stop bridge", command=self.stop)
 
         for widget in (root, self.avatar_label, self.text_label):
@@ -421,6 +428,16 @@ class AvatarWindow:
             self.menu.tk_popup(event.x_root, event.y_root)
         finally:
             self.menu.grab_release()
+
+    def restart(self) -> None:
+        """Own form only (the menu item exists only there): cycle
+        the agent child and let the supervisor loop bring it back.
+        NOT the kill switch — _stopped stays unset, the supervisor
+        keeps running and the window is not destroyed; the poll
+        loop shows the connecting state while the agent is down."""
+        if self._stopped or self.supervisor is None:
+            return
+        self.supervisor.restart_agent()
 
     def stop(self) -> None:
         """Own form: the kill switch — stop supervisor + agent, close

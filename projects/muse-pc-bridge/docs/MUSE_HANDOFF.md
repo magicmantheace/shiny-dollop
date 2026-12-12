@@ -1468,3 +1468,107 @@ owner's explicit word:
   config; (4) a test-hygiene fix for the Windows suite's one error:
   `test_v1_3_2_shutdown_resume` teardown hits WinError 32 deleting a
   still-open temp log (all assertions pass; Windows-only).
+
+## 2026-12-11 — avatar tray menu has no Restart (found by Adam, live)
+
+- **What happened:** Tailscale on the PC had logged out, so the
+  bridge was unreachable; Adam relogged Tailscale, but the bridge
+  still did not answer and the Muse icon showed "agent not
+  responding". Right-clicking the icon offered only "Stop bridge".
+  Adam called the missing Restart an oversight. He clicked Stop,
+  which shut the supervisor AND the agent and closed the window
+  with it — there is no dormant state with a Start button — and
+  relaunched it himself from
+  `D:\shiny-dollop\projects\muse-pc-bridge\scripts\start-bridge-gui.cmd`.
+  Bridge verified answering again at 02:39 UTC, AthenZ971, up about
+  a minute, nothing stuck running.
+- **Root cause (code, read 2026-12-11):** in
+  `agent/supervisor_gui.py`, `AvatarWindow.__init__` builds the
+  right-click menu with exactly one own-form command, "Stop bridge"
+  (`command=self.stop`), and `stop()` stops the supervisor, which
+  stops the agent, then destroys the window. Attach mode already
+  has its own label ("Close avatar (bridge keeps running)").
+- **Fix owed (NOT built, NOT deployed):** add a "Restart bridge"
+  menu item in the own form only. The cheap correct mechanism is
+  already in the supervisor: `Supervisor.run()` restarts the agent
+  automatically whenever the child exits while `_stop` is unset
+  (`agent/supervisor.py`, run loop), and `_stop_child()` delivers
+  the graceful CTRL_BREAK_EVENT / SIGTERM first, so the agent's
+  shutdown is audited. So Restart should stop the child agent
+  only — never set `_stop`, never destroy the window — and let the
+  supervisor loop bring the agent back; the poll loop already
+  shows the "connecting"/"restarting" state while it is down.
+  Do NOT wire Restart to `stop()` plus a relaunch of the GUI
+  process: that is the manual path Adam just had to do by hand.
+  Attach mode needs no Restart item (the window owns nothing
+  there; closing it leaves the bridge running).
+- **Acceptance:** VM suite green (`python -m unittest discover -s
+  tests -v`); a headless test that a restart request leaves the
+  supervisor loop alive and the window un-destroyed; Windows
+  verification on Adam's PC only, at a deploy gap and only with
+  his word — the same rule as every other bridge release. This
+  entry is the record Nyx promised Adam in chat on 2026-12-11
+  ("written down ... so it doesn't get lost"); the chat claim
+  alone was not a record.
+
+## 1.4.1 DEPLOYED 2026-12-11 (production, Adam's PC) — avatar Restart
+
+- **Built to the spec in the 2026-12-11 entry above, at the
+  owner's word the same evening** (branch
+  `muse-pc-bridge/restart-menu`): `Supervisor.restart_agent()`
+  in `agent/supervisor.py` stops the child only (graceful
+  signal, audited; `_stop` unset), and `supervisor_gui.py`
+  adds a "Restart bridge" menu item wired to a new
+  `AvatarWindow.restart()` in the own form only. Attach mode
+  unchanged. `VERSION` bumped to 1.4.1 (the only
+  `bridge_agent.py` change). `scripts/start-bridge-gui.cmd`'s
+  comment now mentions Restart alongside the kill switch.
+- **VM verification:** `tests/test_v1_4_1_restart.py` (5 tests)
+  — the real supervisor loop cycles its fake agent on
+  `restart_agent()` (new pid, restarts counted, loop alive);
+  no-child restart is a no-op; the window's `restart()` calls
+  through without destroying the window or marking it stopped,
+  and is inert once stopped and in attach mode. Full suite:
+  **326 tests, OK (3 skips)** on the Linux VM.
+- **Deploy:** bundle `bridge-release-1.4.1.zip` (sha256
+  16647e84…, retained in production `bridge-files\`) uploaded
+  and staged via `/v1/update/stage`; the agent child was
+  killed at a controlled boundary (detached spawn, pid 1604);
+  the supervisor applied 1.4.1 and the health check passed —
+  `update-result.json`: `applied_ok` at 2026-12-12 03:48 UTC.
+  Deployed `bridge_agent.py` / `supervisor.py` /
+  `supervisor_gui.py` verified SHA-256-identical to the
+  tested repo copies.
+- **GUI relaunch via temporary second bridge** (the owner's
+  suggestion — the Nov 5/8 pattern): a bare temp agent on
+  port 8768 (production config cloned to `config-temp.json`,
+  separate state/file roots, same token) was spawned through
+  production; through it, the production GUI (pyw 38784 /
+  pythonw 35372) and agent (pid 3428) were stopped, the stale
+  `supervisor-status.json` removed, and
+  `scripts\start-bridge-gui.cmd` relaunched. New GUI
+  (pyw 13448 / pythonw 27536) owns production again; agent
+  started as pid 17392. A scripted reloader attempted first
+  died on its first log write (its `state-temp` log directory
+  did not exist — the temp agent resolves its state beside
+  the production layout, not under `agent\state-temp`); the
+  steps were then driven directly through the temp bridge.
+  Temp instance fully cleaned up afterwards: agent killed,
+  port 8768 silent, `config-temp.json`, `reloader-141.ps1`
+  and `bridge-files-temp` removed.
+- **Live mechanism verification:** the production agent
+  (pid 17392) was killed via exec; the NEW supervisor
+  restarted it in place as pid 19152 (`supervisor-status.json`:
+  `restarts: 1`, state "running"). That is the exact loop
+  `restart_agent()` drives; the menu item itself is in the
+  hash-verified deployed `supervisor_gui.py`.
+- **NOT verified:** the literal right-click menu sighting.
+  The bridge screenshot route returns a 1536x864 frame that
+  does not include the avatar's corner at this display's
+  scaling (the avatar window is placed in physical
+  coordinates beyond the captured region; the desktop and
+  taskbar are likewise cropped), so the menu could not be
+  photographed or clicked remotely. The owner's next
+  right-click on the avatar is the sighting: "Restart bridge"
+  above "Stop bridge", and a click should cycle the agent
+  while the window stays up.

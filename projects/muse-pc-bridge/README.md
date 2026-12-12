@@ -335,3 +335,23 @@ inbox are owner-PC smokes for the deploy gap, which also
 includes Adam's one-time Gmail app-password setup. Design:
 `docs/JOB_RUNNER.md`, "Completion notification". Production
 still runs 1.3.1.
+
+**Update (2026-12-11): 1.4.1 — avatar "Restart bridge",
+DEPLOYED to production the same day.** The avatar window's
+right-click menu gained a "Restart bridge" item (own form
+only): it stops just the agent child through
+`Supervisor.restart_agent()` and lets the supervisor loop
+bring it back — the window stays up and the kill switch stays
+unset. Before this, the menu offered only "Stop bridge", so a
+wedged agent cost the owner a full stop and a manual relaunch
+(found live by the owner, 2026-12-11). **Verified on Muse's
+Linux VM: full suite 326 tests, OK (3 skips)**, including 5
+new tests in `test_v1_4_1_restart.py`. **Deployed and
+verified on the owner's PC**: staged bundle applied with
+`applied_ok`, deployed files SHA-256-identical to the tested
+copies, the new GUI relaunched via a temporary second bridge
+instance, and the supervisor's in-place agent cycle exercised
+live. The only unverified atom is the literal menu sighting —
+the screenshot route's capture region does not include the
+avatar's corner at this display scaling; the owner's next
+right-click confirms it. Record: `docs/MUSE_HANDOFF.md`.

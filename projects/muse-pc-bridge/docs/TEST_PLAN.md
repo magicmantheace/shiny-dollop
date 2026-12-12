@@ -772,6 +772,47 @@ both emails arrive with the right subjects, `notify_sent`
 events are recorded, and a runner restart produces no
 duplicate email.
 
+## v1.4.1 — avatar "Restart bridge" menu item
+
+Fix (owner-found live 2026-12-11; spec recorded in
+`docs/MUSE_HANDOFF.md` under that date): the own-form
+right-click menu offered only the kill switch, so recovering a
+wedged agent meant stopping the whole bridge and relaunching
+the GUI by hand. 1.4.1 adds `Supervisor.restart_agent()` (stop
+the child only; the run loop restarts it, `_stop` unset) and a
+"Restart bridge" menu item wired to it in the own form only —
+attach mode owns nothing and gets no item. VERSION is 1.4.1.
+
+New tests: `tests/test_v1_4_1_restart.py` (5 tests):
+
+- The real supervisor loop with the fake HTTP agent:
+  `restart_agent()` cycles the child (new agent pid in the
+  status file, `restarts` counted), the supervisor thread stays
+  alive with `_stop` unset, and a later `stop()` still lands
+  "stopped".
+- `restart_agent()` with no child running is a no-op (no raise,
+  nothing stopped).
+- `AvatarWindow.restart()` on a window built without
+  `__init__` (no Tk, no display): calls the supervisor's
+  `restart_agent()` exactly once and does NOT destroy the
+  window or mark it stopped; ignored once the window is
+  stopped; a safe no-op in attach mode (supervisor is None).
+
+Full suite after this change: **326 tests, OK (3 skips)** on
+Muse's Linux VM (321-test 1.4.0 baseline + 5 new).
+
+NOT proven here: the literal menu on the owner's desktop.
+Deployed to the owner's PC 2026-12-11 (record in
+`docs/MUSE_HANDOFF.md`): the deployed files are SHA-256
+identical to the tested copies, the new GUI/supervisor is the
+running process, and the supervisor's in-place agent cycle —
+the mechanism Restart drives — was exercised live on the PC.
+The screenshot route's capture region does not include the
+avatar's corner at this display scaling, so the one remaining
+sighting is the owner's own right-click: the menu should list
+"Restart bridge" above "Stop bridge", and clicking it should
+cycle the agent while the window stays up.
+
 ## Owner-PC verification checklist (part of install)
 
 From `docs/INSTALL_WINDOWS.md`:

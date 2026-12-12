@@ -301,6 +301,20 @@ class Supervisor:
         self._stop = True
         self._stop_child()
 
+    def restart_agent(self) -> None:
+        """Gracefully stop the agent child WITHOUT stopping the
+        supervisor: run() restarts the agent whenever the child
+        exits while _stop is unset, so the bridge cycles in place.
+        This is the avatar window's "Restart bridge" menu item
+        (added after the 2026-12-11 incident, where the only menu
+        entry was the kill switch and the owner had to relaunch
+        the GUI by hand). The child gets the same graceful signal
+        as any audited shutdown (see _stop_child). A no-op when no
+        child is currently running: the loop is already bringing
+        one up, or sitting in restart backoff, and will start the
+        agent on its own schedule."""
+        self._stop_child()
+
     def run(self) -> int:
         self.state_dir.mkdir(parents=True, exist_ok=True)
         # A stop request only counts when written while THIS
